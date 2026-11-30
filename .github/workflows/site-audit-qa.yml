@@ -17,11 +17,8 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - name: Test compatible dependency remediation
-        run: |
-          npm audit fix --package-lock-only --ignore-scripts || true
-          npm ci
-          npm audit --omit=dev --audit-level=moderate
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=moderate
       - run: npm run check
       - run: npm test
       - run: npm run build
