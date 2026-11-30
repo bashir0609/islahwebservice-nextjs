@@ -106,7 +106,7 @@ export const industryDetails: Record<string, IndustryDetail> = {
       { question: 'What if our SaaS niche is small?', answer: 'Review a sample and source availability before agreeing volume. Missing fields remain flagged rather than filled by inference.' },
     ],
     relatedServices: baseRelatedServices,
-    ctaTitle: 'Turn your SaaS market definition into a research brief.',
+    ctaTitle: 'Build a prospect list for your SaaS product.',
     ctaText: 'Share the product use case, target markets, size bands, role functions and exclusions. Choose setup, managed campaigns or research-only delivery.',
   },
   msp: {
@@ -178,7 +178,7 @@ export const industryDetails: Record<string, IndustryDetail> = {
       { question: 'Can known competitor customers be excluded?', answer: 'Yes, using an agreed account list or supported evidence. An unknown incumbent is not treated as proof of no provider.' },
     ],
     relatedServices: baseRelatedServices,
-    ctaTitle: 'Build an MSP brief around your service territory.',
+    ctaTitle: 'Find IT prospects in your service area.',
     ctaText: 'Share supported locations, sectors, company sizes and service lines, plus the accounts your team must exclude.',
   },
   recruitment: {
@@ -250,7 +250,7 @@ export const industryDetails: Record<string, IndustryDetail> = {
       { question: 'Can we separate multiple desks?', answer: 'Yes. Agree distinct role families, geographies, exclusions and messages for each desk before research or campaign execution.' },
     ],
     relatedServices: baseRelatedServices,
-    ctaTitle: 'Map employers in your recruitment market.',
+    ctaTitle: 'Find potential employer clients for your recruitment agency.',
     ctaText: 'Share desk specialism, target sectors, hiring locations, role families and account restrictions. Do not submit candidate records.',
   },
   'professional-services': {
@@ -322,7 +322,7 @@ export const industryDetails: Record<string, IndustryDetail> = {
       { question: 'Who handles advisory sales conversations?', answer: 'Your partners or advisors. Managed scope can classify and hand over interested replies; this is not proof of a qualified mandate or budget.' },
     ],
     relatedServices: baseRelatedServices,
-    ctaTitle: 'Define the corporate clients your practice serves.',
+    ctaTitle: 'Find companies that fit your professional services.',
     ctaText: 'Share the service offer, jurisdiction, sector and scale criteria, role functions and conflict exclusions before choosing an engagement model.',
   },
   'real-estate': {
@@ -394,7 +394,7 @@ export const industryDetails: Record<string, IndustryDetail> = {
       { question: 'Can you identify assets available to buy or lease?', answer: 'Only where a suitable source explicitly states availability. Ownership, planning or portfolio membership alone does not establish willingness to transact.' },
     ],
     relatedServices: baseRelatedServices,
-    ctaTitle: 'Define the commercial property businesses you want to reach.',
+    ctaTitle: 'Build a targeted commercial property prospect list.',
     ctaText: 'Share asset classes, property locations, portfolio thresholds, entity roles and exclusions to scope setup, managed outreach or research-only delivery.',
   },
 };
