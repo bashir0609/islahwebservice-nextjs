@@ -31,7 +31,7 @@ export default {
   },
   'b2b-lead-scoring-guide': {
     title: 'B2B Lead Scoring Guide for Sales | Islah Web Service',
-    description: 'Learn how to build a B2B lead scoring model using fit, behavior, and observable signals so your sales team always prioritizes the highest-value accounts first.',
+    description: 'Learn how to build a B2B lead scoring model using fit, behavior, and observable signals to help your sales team prioritize accounts consistently.',
   },
   'saas-prospecting-guide': {
     title: 'SaaS Prospecting & ICP Account Research | Islah Web Service',
@@ -51,7 +51,7 @@ export default {
   },
   'email-verification-guide': {
     title: 'Email Verification Guide for Outbound | Islah Web Service',
-    description: 'Why email verification is non-negotiable for cold outreach: learn how SMTP checks work, handle catch-all domains, and keep bounce rates under 2% before sending.',
+    description: 'Why email verification is non-negotiable for cold outreach: learn how SMTP checks work, handle catch-all domains, and reduce avoidable bounce risk before sending.',
   },
   'msp-lead-generation-guide': {
     title: 'MSP Lead Generation with IT Signals | Islah Web Service',
@@ -59,7 +59,7 @@ export default {
   },
   'how-to-build-a-clean-b2b-lead-list-for-cold-email': {
     title: 'Clean B2B Lead Lists for Cold Email | Islah Web Service',
-    description: 'Learn how to build a clean B2B lead list for cold email campaigns: apply strict firmographic filters, verify email deliverability, and avoid spam trap placement.',
+    description: 'Learn how to build a clean B2B lead list for cold email campaigns: apply strict firmographic filters, verify email deliverability, and reduce avoidable data quality risks.',
   },
   'what-is-b2b-data-enrichment-complete-guide-for-sales-teams': {
     title: 'What Is B2B Data Enrichment? | Islah Web Service',
