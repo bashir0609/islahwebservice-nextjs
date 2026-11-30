@@ -86,6 +86,8 @@ Great copy means nothing if your emails never reach the inbox. Protect your send
 - **Keep bounce rates under 2%** — this is a direct consequence of list quality
 - **Honor unsubscribes** — and include an unsubscribe link; it protects you and your domain
 
+Before launching, send a test message from your campaign mailbox to [Email Spam Tester](https://email-spam-tester.com/) to check SPF, DKIM, DMARC, and blocklist status. Its inbox placement test shows whether that message lands in the inbox or spam at the providers tested.
+
 A [clean lead list built for cold email](/blog/how-to-build-a-clean-b2b-lead-list-for-cold-email) — verified, deduplicated, and segmented — is the single biggest lever on deliverability and replies.
 
 ## Measure What Matters
