@@ -13,6 +13,7 @@ try {
   const context = await browser.newContext();
   const page = await context.newPage();
   const errors = [];
+  const performanceSamples = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.route('**/*', route => {
     const url = new URL(route.request().url());
@@ -25,6 +26,13 @@ try {
     for (const path of routes) {
       const res = await page.goto(origin + path);
       assert.equal(res.status(), 200, path);
+      if (width === 375 || width === 1440) {
+        const timing = await page.evaluate(() => {
+          const nav = performance.getEntriesByType('navigation')[0];
+          return { ttfbMs: Math.round(nav.responseStart), domContentLoadedMs: Math.round(nav.domContentLoadedEventEnd), loadMs: Math.round(nav.loadEventEnd), resources: performance.getEntriesByType('resource').length };
+        });
+        performanceSamples.push({ path, width, ...timing });
+      }
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
       assert.equal(overflow, false, `${path} overflows at ${width}px`);
       assert.equal(await page.locator('h1').count(), 1, `${path} at ${width}px: ${JSON.stringify(await page.locator('h1').allTextContents())}`);
@@ -60,6 +68,8 @@ try {
   assert.equal(missing.status(), 404);
   assert.deepEqual(errors, []);
   await mkdir('artifacts', { recursive: true });
+  await import('node:fs/promises').then(({ writeFile }) => writeFile('artifacts/performance-dev.json', JSON.stringify(performanceSamples, null, 2)));
+  console.log('Local development navigation timings (not production Core Web Vitals):', JSON.stringify(performanceSamples));
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(origin);
   await page.emulateMedia({ reducedMotion: 'reduce' });
