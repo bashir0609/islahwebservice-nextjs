@@ -24,11 +24,15 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: tit
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://www.islahwebservice.com/og-image.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:site_name" content="Islah Web Service" />
     <meta name="theme-color" content="#F8F8F6" />
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={fullTitle} />
         <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content="https://www.islahwebservice.com/og-image.png" />
     <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />
   </head>
   <body class="page-canvas-layout">
