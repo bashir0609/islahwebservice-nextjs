@@ -14,7 +14,7 @@ const label = collection === 'blog' ? 'Blog' : 'Portfolio';
 const title = record?.seo.title ?? record?.title ?? (unavailable ? 'Content temporarily unavailable' : 'Page not found');
 const description = record?.seo.description ?? record?.excerpt ?? '';
 ---
-<EditorialLayout title={title} description={description} canonicalUrl={record?.seo.canonicalUrl} socialImage={record?.seo.socialImage?.source ?? record?.image?.source} publishedAt={record?.publishedAt}>
+<EditorialLayout noindex={!record || unavailable} title={title} description={description} canonicalUrl={record?.seo.canonicalUrl} socialImage={record?.seo.socialImage?.source ?? record?.image?.source} publishedAt={record?.publishedAt}>
   <div class="container">
     <Breadcrumb items={[{label, href: `/${collection}`}, {label: record?.title ?? title}]} />
     {record ? <article class="section compact">
