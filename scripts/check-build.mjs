@@ -58,7 +58,7 @@ for (const [path, nodes] of pages) {
   }
   for (const image of tag('img')) assert.ok(Object.hasOwn(image.attribs, 'alt'), `${path}: missing alt`);
 }
-assert.equal(text(pages.get('/').find(n => n.name === 'h1')).replace(/\s+/g, ' ').trim(), 'B2B Lead Generation, Built and Managed Around Your Business');
+assert.equal(text(pages.get('/').find(n => n.name === 'h1')).replace(/\s+/g, ' ').trim(), 'Reach the Right B2B Decision-Makers with Better Prospect Data');
 for (const path of ['/contact', '/request-sample', '/free-consultation']) {
   const nodes = pages.get(path);
   assert.ok(nodes.some(node => node.name === "form"), `${path}: functional form must render in builds`);
