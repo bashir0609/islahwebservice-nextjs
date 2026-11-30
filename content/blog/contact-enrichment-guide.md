@@ -80,7 +80,7 @@ At minimum every 6–12 months. High-velocity sales teams enrich continuously, b
 It has passed syntax, domain, and mailbox-level checks and is classified as valid rather than risky or invalid.
 
 **Is enrichment GDPR-compliant?**
-Done properly, yes — enrichment targets business contact data for legitimate sales outreach, which is a lawful basis in most jurisdictions. We follow the applicable rules for each market.
+Compliance depends on the data, purpose, jurisdiction and applicable legal basis. Business contact data can be personal data; legitimate interest is not automatic permission to process data or send marketing messages. Assess applicable requirements before use.
 
 ## Complete Your Data Before You Send
 

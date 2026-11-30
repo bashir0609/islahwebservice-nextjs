@@ -57,6 +57,6 @@ A researcher identifies who holds these roles and verifies the role is current. 
 
 A recruitment prospect list should include, for each company: open roles and departments, hiring velocity, funding status, size, location, decision-maker name and current title, business email, and LinkedIn URL — with a verification date on every record.
 
-A clean, verified list lets your recruiters spend their time on conversations instead of prospecting. That's the research and data stage — which is exactly what Islah Web Service provides. We research companies matching your agreed hiring and growth criteria, identify and verify the relevant decision makers, and deliver CRM-ready prospect data. We build the data; your team controls the outreach.
+A clean, verified list lets your recruiters spend their time on conversations instead of prospecting. That's the research and data stage — which is exactly what Islah Web Service provides. We research companies matching your agreed hiring and growth criteria, identify and verify the relevant decision makers, and deliver CRM-ready prospect data. For standalone research, your team controls outreach. If you need ongoing campaign support, explore our [managed outbound service](/ongoing-management).
 
 See a sample of the deliverable with a [free prospect research sample](/request-sample), or read about [B2B prospect research services](/b2b-prospect-research) and how they apply to [recruitment prospect research](/industries/recruitment).
