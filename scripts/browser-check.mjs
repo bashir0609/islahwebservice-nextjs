@@ -19,7 +19,7 @@ try {
     return url.hostname === '127.0.0.1' ? route.continue() : route.abort();
   });
   const origin = 'http://127.0.0.1:4329';
-  const routes = ['/', '/services', '/pricing', '/request-sample', '/cold-email-marketing', '/industries/saas', '/privacy-policy'];
+  const routes = ['/', '/services', '/pricing', '/request-sample', '/cold-email-marketing', '/industries/saas', '/privacy-policy', '/one-time-setup', '/ongoing-management', '/contact'];
   for (const width of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const path of routes) {
@@ -74,7 +74,7 @@ try {
   await page.screenshot({ path: 'artifacts/home-mobile.png', fullPage: true });
   await page.locator('.reference-hero').screenshot({ path: 'artifacts/hero-mobile.png' });
   assert.deepEqual(accessibilityFailures, [], 'Accessibility violations across tested routes');
-  console.log('PASS: 35 route/viewport checks; menu, FAQ, local mock form, missing-route 404; zero browser exceptions; axe WCAG A/AA checks on four routes. External requests blocked.');
+  console.log('PASS: 50 route/viewport checks; menu, FAQ, local mock form, missing-route 404; zero browser exceptions; axe WCAG A/AA checks on four routes. External requests blocked.');
 } finally {
   clearTimeout(deadline);
   await browser?.close();
