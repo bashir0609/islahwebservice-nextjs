@@ -47,7 +47,7 @@ Keep it short (30–50 characters), specific, and curiosity-driven. Mention some
 - "Your IT team just posted a new role"
 - "Idea for [Company]'s onboarding"
 
-Avoid spam triggers: ALL CAPS, "free", "guaranteed", and excessive exclamation marks.
+Use clear, accurate subject lines and avoid misleading claims or excessive punctuation. Filtering depends on multiple factors, not individual words alone.
 
 ### 2. The First Line Is About Them
 

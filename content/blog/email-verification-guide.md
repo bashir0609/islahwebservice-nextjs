@@ -84,11 +84,11 @@ It means the address is likely deliverable but shows warning signals — such as
 Yes. Verification is a standard stage in every list we build — every address is classified before delivery.
 
 **How often should I verify my list?**
-If you buy or source lists, verify at acquisition. If you maintain a database, re-verify before major campaigns — data decays by 2–3% per month.
+If you buy or source lists, verify at acquisition. If you maintain a database, re-verify before major campaigns — business contact information changes over time.
 
 **Do you verify LinkedIn URLs too?**
 In [contact enrichment](/contact-enrichment) we verify the full record — email status plus LinkedIn URL accuracy — so nothing ships unconfirmed.
 
 ## Protect Your Deliverability
 
-One verification pass protects months of sending reputation. [Request a free sample](/request-sample) and we'll review your list and show you a free verification sample.
+Verification can reduce avoidable bounces, but does not guarantee inbox placement or protect sending reputation indefinitely. [Request a free sample](/request-sample) and we'll review your list and show you a free verification sample.

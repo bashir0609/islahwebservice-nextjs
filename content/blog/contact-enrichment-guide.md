@@ -74,7 +74,7 @@ It's the process of completing missing fields on contact records — emails, tit
 Lead generation finds new companies that match your ICP; enrichment completes and improves data on companies you already know or have partial records for.
 
 **How often should I enrich my database?**
-At minimum every 6–12 months. High-velocity sales teams enrich continuously, because B2B data decays by 2–3% per month.
+At minimum every 6–12 months. High-velocity sales teams enrich continuously, because business contact information changes over time.
 
 **What does a verified email mean?**
 It has passed syntax, domain, and mailbox-level checks and is classified as valid rather than risky or invalid.

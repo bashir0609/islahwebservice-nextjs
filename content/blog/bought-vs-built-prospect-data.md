@@ -71,6 +71,6 @@ If you commission research, the deliverable should be explicit:
 
 ## The Research and Data Stage
 
-At Islah Web Service we provide the researched and verified end of that spectrum: company research, decision-maker discovery, enrichment, and verification built around your criteria, delivered CRM-ready. We build the data; your team controls the outreach.
+At Islah Web Service we provide the researched and verified end of that spectrum: company research, decision-maker discovery, enrichment, and verification built around your criteria, delivered CRM-ready. For standalone research, your team manages outreach. For ongoing campaign support, explore our [managed outbound service](/ongoing-management).
 
 See what a researched deliverable looks like with a [free prospect research sample](/request-sample), or read our guides on [how to build B2B prospect lists](/blog/how-to-build-b2b-prospect-lists) and [email verification](/blog/email-verification-guide) for the quality standards behind it.
