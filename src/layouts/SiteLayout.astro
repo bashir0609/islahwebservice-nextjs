@@ -2,8 +2,8 @@
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/global.css';
-interface Props { title: string; description: string; noindex?: boolean; }
-const { title, description, noindex = false } = Astro.props;
+interface Props { title: string; description: string; noindex?: boolean; serviceName?: string; }
+const { title, description, noindex = false, serviceName } = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://www.islahwebservice.com').href;
 const fullTitle = title.includes('Islah Web Service') ? title : `${title} | Islah Web Service`;
 const indexable = import.meta.env.PUBLIC_SITE_INDEXABLE === 'true';
@@ -16,7 +16,8 @@ const schema = {
   '@graph': [
     { '@type': 'Organization', '@id': organizationId, name: 'Islah Web Service', url: origin, logo: origin + '/Islah-logo.png' },
     { '@type': 'WebSite', '@id': websiteId, name: 'Islah Web Service', url: origin, publisher: { '@id': organizationId } },
-    { '@type': 'WebPage', '@id': canonical + '#webpage', name: title, description, url: canonical, isPartOf: { '@id': websiteId } },
+    { '@type': 'WebPage', '@id': canonical + '#webpage', name: title, description, url: canonical, isPartOf: { '@id': websiteId }, ...(serviceName ? { mainEntity: { '@id': canonical + '#service' } } : {}) },
+    ...(serviceName ? [{ '@type': 'Service', '@id': canonical + '#service', name: serviceName, description, url: canonical, provider: { '@id': organizationId } }] : []),
   ],
 };
 ---
