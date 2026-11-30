@@ -68,7 +68,7 @@ const descriptions: Record<string, string> = {
 const description = offer?.metaDescription ?? service?.metaDescription ?? service?.summary ?? enquiry?.description ?? descriptions[slug!];
 const portfolioRecords = slug === 'portfolio' ? await listOfflinePublishedPortfolio() : [];
 ---
-<SiteLayout title={title} description={description}>
+<SiteLayout title={title} description={description} serviceName={service?.title}>
 {offer ? <OfferPage offer={offer} /> :
 service && serviceDetail ? <ServicePage service={service} detail={serviceDetail} services={services} /> :
 <div class="container">
@@ -117,7 +117,7 @@ service && serviceDetail ? <ServicePage service={service} detail={serviceDetail}
         </a>
         <a href="/b2b-prospect-research" class="offer-card">
           <span class="offer-tag">Standalone Service</span>
-          <h3>Prospect Research Only</h3>
+          <h3>Prospect Research &amp; List Building</h3>
           <p>Custom B2B prospect lists, decision-maker research and contact enrichment for teams that manage their own outreach.</p>
           <b>Explore Prospect Research ↗</b>
         </a>
