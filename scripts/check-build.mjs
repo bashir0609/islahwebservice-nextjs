@@ -39,6 +39,15 @@ for (const [path, nodes] of pages) {
   assert.ok(tag('script').some(n => n.attribs.type === 'application/ld+json'), `${path}: schema`);
   for (const script of tag('script').filter(n => n.attribs.type === 'application/ld+json')) {
     const schema = JSON.parse(text(script)); assert.equal(schema['@context'], 'https://schema.org');
+    if (schema['@graph']) {
+      const graph = schema['@graph'];
+      assert.ok(graph.some(node => node['@type'] === 'Organization'), `${path}: organization schema`);
+      assert.ok(graph.some(node => node['@type'] === 'WebSite'), `${path}: website schema`);
+      assert.ok(graph.some(node => node['@type'] === 'WebPage' && node.url === canonical), `${path}: webpage schema canonical`);
+      if (['/b2b-prospect-research', '/contact-enrichment', '/email-infrastructure', '/cold-email-marketing', '/campaign-management', '/appointment-setting'].includes(path)) {
+        assert.ok(graph.some(node => node['@type'] === 'Service' && node.url === canonical), `${path}: service schema`);
+      }
+    }
   }
   for (const anchor of tag('a')) {
     const href = anchor.attribs.href;
