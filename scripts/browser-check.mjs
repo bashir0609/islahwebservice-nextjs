@@ -50,9 +50,11 @@ try {
   await page.getByRole('textbox', { name: 'Business email' }).fill('preview@example.test');
   await page.getByRole('textbox', { name: 'Tell us about your project' }).fill('Fictional local research request for validation only.');
   await page.getByRole('checkbox').check();
-  const reply = page.waitForResponse(r => r.url().endsWith('/api/research') && r.request().method() === 'POST');
-  await page.getByRole('button', { name: 'Submit preview enquiry' }).click();
-  assert.equal((await reply).status(), 200);
+  const [reply] = await Promise.all([
+    page.waitForResponse(r => r.url().endsWith('/api/research') && r.request().method() === 'POST'),
+    page.getByRole('button', { name: 'Request Prospect Sample' }).click(),
+  ]);
+  assert.equal(reply.status(), 200);
   await page.getByRole('status').filter({ hasText: 'Mock validation complete' }).waitFor();
   const missing = await page.goto(origin + '/definitely-missing-preview-route');
   assert.equal(missing.status(), 404);
