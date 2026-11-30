@@ -37,7 +37,7 @@ Most sales teams start with a database export and call it a list. The better app
 4. Google Maps and local business listings (excellent for SMB targets)
 5. Social signals and company updates
 
-Every company that survives this stage must match the ICP on at least your core firmographic filters. Cut duplicates, remove companies you already cover, and drop anything outside your size and location bands. A 50–70% reduction at this stage is normal and healthy.
+Every company that survives this stage must match the ICP on at least your core firmographic filters. Cut duplicates, remove companies you already cover, and drop anything outside your size and location bands. The proportion removed depends on the quality of your initial list and how narrowly you define your target market.
 
 This is exactly the process our [B2B prospect research service](/b2b-prospect-research) industrializes — we build the pool, filter it, and deliver only the accounts that match.
 
@@ -71,7 +71,7 @@ Sort by total and work top-down. If you want a deeper framework for ranking pros
 
 ## Step 6: Keep the Data Fresh and Verified
 
-Prospecting data decays — roughly 2–3% of contacts go stale every month. Titles change, people move companies, and emails bounce. Before any campaign, verify:
+Prospecting data becomes outdated over time. Titles change, people move companies, and emails bounce. Before any campaign, verify:
 
 - Email syntax and domain validity
 - Mailbox status (valid, risky, or invalid)

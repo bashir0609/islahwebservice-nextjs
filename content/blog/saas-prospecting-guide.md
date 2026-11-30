@@ -72,7 +72,7 @@ If you already have a list, the same enrichment and verification steps can be ap
 
 The deliverable that matters is a spreadsheet your sales team can act on: company name, website, category, size, funding stage and date, key signals, decision-maker name, current title, business email, LinkedIn URL, and the date each record was verified.
 
-That's what we do at Islah Web Service — research, enrichment, and verification only. We build the data; your team controls the outreach. If you want to see what a sample looks like before committing to a full list, [request a free prospect research sample](/request-sample) and we'll build a small sample from your target criteria.
+Islah Web Service provides standalone research, enrichment and verification for teams that manage their own outreach. We also offer [ongoing campaign management](/ongoing-management) when agreed as part of your project. If you want to see what a sample looks like before committing to a full list, [request a free prospect research sample](/request-sample) and we'll build a small sample from your target criteria.
 
 ## Related Reading
 
