@@ -35,10 +35,11 @@ try {
   await page.locator('.mobile-nav summary').click();
   assert.ok(await page.locator('.mobile-nav nav a').first().isVisible());
   await page.locator('.mobile-nav summary').click();
+  const accessibilityFailures = [];
   for (const path of ['/', '/request-sample', '/pricing', '/cold-email-marketing']) {
     await page.goto(origin + path);
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
-    assert.deepEqual(results.violations.map(v => ({ id: v.id, nodes: v.nodes.map(n => n.target) })), [], `${path}: accessibility violations`);
+    for (const v of results.violations) accessibilityFailures.push({ path, id: v.id, nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })) });
   }
   await page.goto(origin);
   await page.locator('.faq summary').first().click();
@@ -70,6 +71,7 @@ try {
   await page.setViewportSize({ width: 375, height: 900 });
   await page.screenshot({ path: 'artifacts/home-mobile.png', fullPage: true });
   await page.locator('.hero-frame').screenshot({ path: 'artifacts/hero-mobile.png' });
+  assert.deepEqual(accessibilityFailures, [], 'Accessibility violations across tested routes');
   console.log('PASS: 35 route/viewport checks; menu, FAQ, local mock form, missing-route 404; zero browser exceptions; axe WCAG A/AA checks on four routes. External requests blocked.');
 } finally {
   clearTimeout(deadline);
