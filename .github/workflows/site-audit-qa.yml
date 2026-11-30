@@ -1,0 +1,39 @@
+name: Site audit QA
+on:
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PUBLIC_SITE_INDEXABLE: 'false'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=moderate
+      - run: npm run lint
+      - run: npm audit --audit-level=moderate
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npm run qa:build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run qa:browser
+      - name: Audit production dependencies
+        if: always()
+        run: npm audit --omit=dev --audit-level=high
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: browser-qa-screenshots
+          path: artifacts/*.png
+          if-no-files-found: ignore
+          retention-days: 7

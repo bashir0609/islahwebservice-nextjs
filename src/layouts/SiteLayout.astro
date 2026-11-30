@@ -2,13 +2,24 @@
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/global.css';
-interface Props { title: string; description: string; noindex?: boolean; }
-const { title, description, noindex = false } = Astro.props;
+interface Props { title: string; description: string; noindex?: boolean; serviceName?: string; }
+const { title, description, noindex = false, serviceName } = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://www.islahwebservice.com').href;
 const fullTitle = title.includes('Islah Web Service') ? title : `${title} | Islah Web Service`;
 const indexable = import.meta.env.PUBLIC_SITE_INDEXABLE === 'true';
 const robots = indexable && !noindex ? 'index,follow' : 'noindex,nofollow';
-const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: canonical };
+const origin = 'https://www.islahwebservice.com';
+const organizationId = origin + '/#organization';
+const websiteId = origin + '/#website';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': organizationId, name: 'Islah Web Service', url: origin, logo: origin + '/Islah-logo.png' },
+    { '@type': 'WebSite', '@id': websiteId, name: 'Islah Web Service', url: origin, publisher: { '@id': organizationId } },
+    { '@type': 'WebPage', '@id': canonical + '#webpage', name: title, description, url: canonical, isPartOf: { '@id': websiteId }, ...(serviceName ? { mainEntity: { '@id': canonical + '#service' } } : {}) },
+    ...(serviceName ? [{ '@type': 'Service', '@id': canonical + '#service', name: serviceName, description, url: canonical, provider: { '@id': organizationId } }] : []),
+  ],
+};
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -24,11 +35,16 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: tit
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://www.islahwebservice.com/og-image.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon-150x150.png" type="image/png" sizes="150x150" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:site_name" content="Islah Web Service" />
     <meta name="theme-color" content="#F8F8F6" />
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={fullTitle} />
         <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content="https://www.islahwebservice.com/og-image.png" />
     <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />
   </head>
   <body class="page-canvas-layout">

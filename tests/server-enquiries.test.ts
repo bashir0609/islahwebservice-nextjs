@@ -152,10 +152,10 @@ test('integration adapters are explicit no-ops', async () => {
 
 test('emailSender capability delivers in production and deduplicates identically', async () => {
   let deliveryCalls = 0;
-  let receivedData: any = null;
-  const mockEmailSender = async (data: any) => {
+  const received: Array<Parameters<NonNullable<NonNullable<Parameters<typeof createEnquiryHandler>[0]>['emailSender']>>[0]> = [];
+  const mockEmailSender: NonNullable<NonNullable<Parameters<typeof createEnquiryHandler>[0]>['emailSender']> = async (data) => {
     deliveryCalls++;
-    receivedData = data;
+    received.push(data);
     return { ok: true, id: 'msg_123' };
   };
 
@@ -173,8 +173,8 @@ test('emailSender capability delivers in production and deduplicates identically
   assert.equal(body1.delivered, true);
   assert.equal(body1.kind, 'setup');
   assert.equal(deliveryCalls, 1);
-  assert.equal(receivedData.kind, 'setup');
-  assert.equal(receivedData.enquiry.email, input.email);
+  assert.equal(received[0]!.kind, 'setup');
+  assert.equal(received[0]!.enquiry.email, input.email);
 
   // Idempotent retry with same key must return cached 200 and NOT call delivery again
   const req2 = request(input, {}, key);

@@ -14,7 +14,7 @@ const label = collection === 'blog' ? 'Blog' : 'Portfolio';
 const title = record?.seo.title ?? record?.title ?? (unavailable ? 'Content temporarily unavailable' : 'Page not found');
 const description = record?.seo.description ?? record?.excerpt ?? '';
 ---
-<EditorialLayout title={title} description={description} canonicalUrl={record?.seo.canonicalUrl} socialImage={record?.seo.socialImage?.source ?? record?.image?.source} publishedAt={record?.publishedAt}>
+<EditorialLayout noindex={!record || unavailable} title={title} description={description} canonicalUrl={record?.seo.canonicalUrl} socialImage={record?.seo.socialImage?.source ?? record?.image?.source} publishedAt={record?.publishedAt}>
   <div class="container">
     <Breadcrumb items={[{label, href: `/${collection}`}, {label: record?.title ?? title}]} />
     {record ? <article class="section compact">
@@ -28,6 +28,7 @@ const description = record?.seo.description ?? record?.excerpt ?? '';
       {collection === 'portfolio' && record.results?.length && <section class="published-summary" aria-labelledby="published-summary-title"><p class="eyebrow">PUBLISHED PROJECT SUMMARY</p><h2 id="published-summary-title">Recorded deliverable details</h2><ul>{record.results.map(result => <li>{result}</li>)}</ul><p>These details are preserved from the existing public case study; they are not generalized performance guarantees.</p></section>}
       <div class="editorial-body" set:html={renderMarkdown(record.markdown)} />
       {collection === 'blog' && <aside class="article-next-step"><p class="eyebrow">TURN THE GUIDANCE INTO A CLEAR BRIEF</p><h2>Need the research behind your next outreach project?</h2><p>Request a criteria-led prospect sample, or explore the difference between building a new account list and enriching records you already have.</p><div class="actions"><a class="button primary" href="/request-sample">Request a Prospect Sample</a><a class="button secondary" href="/services">Compare Services</a></div></aside>}
+      {collection === 'portfolio' && <aside class="article-next-step" aria-labelledby="project-next-step"><p class="eyebrow">PLAN YOUR OWN RESEARCH PROJECT</p><h2 id="project-next-step">Need a prospect list tailored to your target market?</h2><p>Share your target industries, locations, decision-maker roles and required fields. Review a free prospect sample before agreeing the scope of a larger research project.</p><div class="actions"><a class="button primary" href="/request-sample">Request a Free Prospect Sample</a><a class="button secondary" href="/pricing">Compare Engagement Models</a></div><p><a class="text-link" href="/b2b-prospect-research">Explore B2B lead list building</a></p></aside>}
       {record.attribution && <p>{record.attribution}</p>}
     </article> : <section class="page-hero"><h1>{title}</h1><p>{unavailable ? 'Please try again later.' : 'This published page could not be found.'}</p><a class="text-link" href={`/${collection}`}>Return to {label}</a></section>}
   </div>

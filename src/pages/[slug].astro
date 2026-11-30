@@ -68,7 +68,7 @@ const descriptions: Record<string, string> = {
 const description = offer?.metaDescription ?? service?.metaDescription ?? service?.summary ?? enquiry?.description ?? descriptions[slug!];
 const portfolioRecords = slug === 'portfolio' ? await listOfflinePublishedPortfolio() : [];
 ---
-<SiteLayout title={title} description={description}>
+<SiteLayout title={title} description={description} serviceName={service?.title}>
 {offer ? <OfferPage offer={offer} /> :
 service && serviceDetail ? <ServicePage service={service} detail={serviceDetail} services={services} /> :
 <div class="container">
@@ -117,7 +117,7 @@ service && serviceDetail ? <ServicePage service={service} detail={serviceDetail}
         </a>
         <a href="/b2b-prospect-research" class="offer-card">
           <span class="offer-tag">Standalone Service</span>
-          <h3>Prospect Research Only</h3>
+          <h3>Prospect Research &amp; List Building</h3>
           <p>Custom B2B prospect lists, decision-maker research and contact enrichment for teams that manage their own outreach.</p>
           <b>Explore Prospect Research ↗</b>
         </a>
@@ -182,7 +182,7 @@ service && serviceDetail ? <ServicePage service={service} detail={serviceDetail}
       <div class="pricing-models">
         <p class="eyebrow">THREE COMMERCIAL MODELS</p>
         <h2>Pricing follows the agreed scope.</h2>
-        <p>No price is published because market complexity, research volume, infrastructure requirements and campaign scope all affect what the engagement involves. A quote follows a discovery conversation.</p>
+        <p>Get a tailored quote based on your target market, research volume and service requirements. Choose the engagement that fits your team, then share your brief so we can confirm deliverables and costs before work begins.</p>
       </div>
       <div class="grid three">
         <article class="card pricing-card">
@@ -223,7 +223,7 @@ service && serviceDetail ? <ServicePage service={service} detail={serviceDetail}
             <li>Structured data handoff</li>
             <li>Existing database enrichment</li>
           </ul>
-          <Button href="/request-sample">Request a Sample</Button>
+          <Button href="/request-sample">Request a Free Prospect Sample</Button>
         </article>
       </div>
       <p class="notice">Third-party software, domains and mailboxes are excluded unless expressly incorporated into the written contract. Managed package scope and availability are confirmed through consultation and written terms.</p>
@@ -233,7 +233,7 @@ service && serviceDetail ? <ServicePage service={service} detail={serviceDetail}
         <section>
           <p class="eyebrow">WHAT AFFECTS PRICING</p>
           <h2>A quote follows the brief.</h2>
-          <p>There is no published fixed price. Before agreeing a project, the scope, expectations, delivery format and commercial terms must be defined. The following factors affect the engagement cost:</p>
+          <p>To prepare your quote, we review your target audience, required deliverables, delivery format and commercial terms. The following factors affect the engagement cost:</p>
           <ul>
             <li>Target market, geography and audience complexity</li>
             <li>Number of market segments and ICP variations</li>
@@ -259,7 +259,7 @@ service && serviceDetail ? <ServicePage service={service} detail={serviceDetail}
             <li>Agreed commercial scope, deliverables and acceptance criteria.</li>
           </ul>
           <p class="small">These are project assessment criteria, not arbitrary public eligibility barriers.</p>
-          <Button href="/request-sample">Request a Research Sample</Button>
+          <div class="actions"><Button href="/free-consultation">Discuss Your Project</Button><Button href="/request-sample" variant="secondary">Request a Free Prospect Sample</Button></div>
         </section>
       </div>
     </section>

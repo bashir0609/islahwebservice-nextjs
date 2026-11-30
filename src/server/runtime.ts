@@ -1,4 +1,4 @@
-import { createEnquiryHandler, type EnquiryKind } from './enquiries';
+import { createEnquiryHandler, type EnquiryKind, type EnquiryInput } from './enquiries';
 import { createSupabasePersistence, type SafePersistenceEvent } from './persistence';
 import { sendEnquiryNotification } from './resend-service';
 
@@ -14,7 +14,7 @@ export function createRuntimeHandler(
 ) {
   const hasResend = typeof env.RESEND_API_KEY === 'string' && env.RESEND_API_KEY.startsWith('re_');
   const emailSender = hasResend
-    ? (data: { kind: EnquiryKind; enquiry: any; idempotencyKey: string }) =>
+    ? (data: { kind: EnquiryKind; enquiry: EnquiryInput; idempotencyKey: string }) =>
         sendEnquiryNotification(data, {
           apiKey: env.RESEND_API_KEY!,
           fromEmail: env.FROM_EMAIL,
