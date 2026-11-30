@@ -41,7 +41,7 @@ try {
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     for (const v of results.violations) accessibilityFailures.push({ path, id: v.id, nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })) });
   }
-  await page.goto(origin);
+  await page.goto(origin + '/pricing');
   await page.locator('.faq summary').first().click();
   assert.ok(await page.locator('.faq details').first().getAttribute('open') !== null);
   await page.goto(origin + '/request-sample');
