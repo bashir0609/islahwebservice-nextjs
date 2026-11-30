@@ -74,13 +74,13 @@ It's the process of completing missing fields on contact records — emails, tit
 Lead generation finds new companies that match your ICP; enrichment completes and improves data on companies you already know or have partial records for.
 
 **How often should I enrich my database?**
-At minimum every 6–12 months. High-velocity sales teams enrich continuously, because B2B data decays by 2–3% per month.
+At minimum every 6–12 months. High-velocity sales teams enrich continuously, because business contact information changes over time.
 
 **What does a verified email mean?**
 It has passed syntax, domain, and mailbox-level checks and is classified as valid rather than risky or invalid.
 
 **Is enrichment GDPR-compliant?**
-Done properly, yes — enrichment targets business contact data for legitimate sales outreach, which is a lawful basis in most jurisdictions. We follow the applicable rules for each market.
+Compliance depends on the data, purpose, jurisdiction and applicable legal basis. Business contact data can be personal data; legitimate interest is not automatic permission to process data or send marketing messages. Assess applicable requirements before use.
 
 ## Complete Your Data Before You Send
 

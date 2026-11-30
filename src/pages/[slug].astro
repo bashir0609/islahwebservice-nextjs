@@ -45,7 +45,7 @@ const metaTitles: Record<string, string> = {
 };
 
 const h1Headings: Record<string, string> = {
-  services: 'B2B Outbound Email Services & Engagement Models',
+  services: 'B2B Lead Generation & Outbound Email Services',
   industries: 'B2B Lead Generation & Account Research by Industry',
   about: 'About Islah Web Service: Practical B2B Prospect Research & Outbound Systems',
   pricing: 'B2B Outbound Email & Prospect Research Pricing Models',
@@ -60,7 +60,7 @@ const descriptions: Record<string, string> = {
   services: 'Compare B2B outbound email services from Islah Web Service: One-Time Setup, Ongoing Campaign Management, and custom B2B Prospect Research for revenue teams.',
   industries: 'Explore industry-specific B2B lead generation and prospect research for SaaS, Managed Service Providers (MSPs), recruitment agencies, and professional services.',
   about: 'Learn how Islah Web Service scopes criteria-matched prospect research, manages outbound campaigns, and prepares clean CRM data handoffs for sales teams.',
-  pricing: 'Transparent commercial pricing models: One-Time Setup, Monthly Managed Campaigns, and standalone Prospect Research. Scoped to your target market and volume.',
+  pricing: 'Flexible, scope-based pricing: One-Time Setup, Monthly Managed Campaigns, and standalone Prospect Research. Scoped to your target market and volume.',
   portfolio: 'Review verified case studies demonstrating custom B2B prospect research, contact enrichment, decision-maker mapping, and CRM-ready data handoffs.',
   'privacy-policy': 'Website privacy notice describing contact handling, enquiry processing, and data safeguards for Islah Web Service.',
   terms: 'Website terms covering service boundaries, commercial engagement requirements, compliance responsibilities, and safe data use.',
@@ -78,9 +78,9 @@ service && serviceDetail ? <ServicePage service={service} detail={serviceDetail}
     <h1>{enquiry?.title ?? h1Headings[slug!]}</h1>
     <p>{enquiry?.description ?? (
       slug === 'services' ? 'Compare our three engagement models: One-Time Outbound Setup for teams building their own system, Ongoing Campaign Management for recurring research and outreach, or standalone B2B Prospect Research for internal sales teams.' :
-      slug === 'industries' ? 'A useful prospect account list reflects your specific industry business context, decision-maker roles, and serviceable territory. Explore our five core B2B industry verticals below.' :
-      slug === 'about' ? 'Islah Web Service helps B2B revenue teams turn clearly defined target markets into structured, criteria-matched prospect data and client-owned outbound email systems.' :
-      slug === 'pricing' ? 'Transparent B2B outbound email and prospect research pricing models. Every project is scoped after discovery based on target market complexity, data verification depth, and campaign capacity.' :
+      slug === 'industries' ? 'Find companies and decision-makers that fit your industry, target market and service area. Explore our five specialist industries below.' :
+      slug === 'about' ? 'Islah Web Service helps B2B sales teams find relevant companies and decision-makers, prepare CRM-ready prospect lists and build outbound email systems they own.' :
+      slug === 'pricing' ? 'Flexible, scope-based pricing for B2B outbound email and prospect research. Every project is scoped after discovery based on target market complexity, data verification depth, and campaign capacity.' :
       slug === 'portfolio' ? 'Review published examples of custom B2B prospect research, contact enrichment, decision-maker mapping, and CRM-ready data delivery across B2B technology and services.' :
       ''
     )}</p>
@@ -137,6 +137,7 @@ service && serviceDetail ? <ServicePage service={service} detail={serviceDetail}
         <h2>Research as a foundation.<br />A clear scope for what comes next.</h2>
         <p>Islah Web Service helps B2B teams define their target market, research suitable companies and decision-makers, and configure the outbound email systems they need to reach them.</p>
         <p>We work at three levels: One-Time Outbound Setup for teams that want to own their system, Ongoing Campaign Management for businesses that want research and outreach handled month-to-month, and standalone Prospect Research for teams with their own outreach capability.</p>
+        <p>Meet our founder, <a href="/authors/bashir-ahmed">Bashir Ahmed</a>, and explore his published research guides and professional profiles.</p>
         <p>In all cases, research begins with your criteria—the companies, markets and roles that matter. We distinguish observable company information from assumptions about need, budget or intent.</p>
       </section>
       <section class="card">
@@ -180,7 +181,7 @@ service && serviceDetail ? <ServicePage service={service} detail={serviceDetail}
   {slug === 'pricing' && <>
     <section class="section compact">
       <div class="pricing-models">
-        <p class="eyebrow">THREE COMMERCIAL MODELS</p>
+        <p class="eyebrow">THREE WAYS TO WORK WITH US</p>
         <h2>Pricing follows the agreed scope.</h2>
         <p>Get a tailored quote based on your target market, research volume and service requirements. Choose the engagement that fits your team, then share your brief so we can confirm deliverables and costs before work begins.</p>
       </div>
@@ -220,7 +221,7 @@ service && serviceDetail ? <ServicePage service={service} detail={serviceDetail}
             <li>Target-account and role criteria</li>
             <li>Custom prospect research</li>
             <li>Agreed fields and verification notes</li>
-            <li>Structured data handoff</li>
+            <li>CRM-ready data delivery</li>
             <li>Existing database enrichment</li>
           </ul>
           <Button href="/request-sample">Request a Free Prospect Sample</Button>
@@ -258,7 +259,7 @@ service && serviceDetail ? <ServicePage service={service} detail={serviceDetail}
             <li>Available sales follow-up and handoff ownership.</li>
             <li>Agreed commercial scope, deliverables and acceptance criteria.</li>
           </ul>
-          <p class="small">These are project assessment criteria, not arbitrary public eligibility barriers.</p>
+          <p class="small">We review these details together before agreeing your project scope.</p>
           <div class="actions"><Button href="/free-consultation">Discuss Your Project</Button><Button href="/request-sample" variant="secondary">Request a Free Prospect Sample</Button></div>
         </section>
       </div>
@@ -266,7 +267,7 @@ service && serviceDetail ? <ServicePage service={service} detail={serviceDetail}
     <FAQ items={homeFaqs.slice(0, 3)} />
     <div class="section"><CTA /></div>
   </>}
-  {slug === 'portfolio' && <section class="section compact"><div class="section-heading"><div><p class="eyebrow">EXISTING PUBLIC CASE STUDIES</p><h2>Published project examples preserved from the current website.</h2></div><p>These pages retain the original public content and dates. Project-specific details are not promises of future outcomes.</p></div><div class="grid three">{portfolioRecords.map(record => <article class="card blog-card"><p class="eyebrow">{record.tags.slice(0,2).join(' · ')}</p><h3><a href={`/portfolio/${record.slug}`}>{record.title}</a></h3><p>{record.seo.description}</p>{record.publishedAt && <p class="blog-meta"><time datetime={record.publishedAt}>{record.publishedAt}</time></p>}<a class="text-link" href={`/portfolio/${record.slug}`}>Read case study ↗</a></article>)}</div></section>}
+  {slug === 'portfolio' && <section class="section compact"><div class="section-heading"><div><p class="eyebrow">EXISTING PUBLIC CASE STUDIES</p><h2>Explore our B2B prospect research and data enrichment projects.</h2></div><p>Explore the targeting criteria, research approach and deliverables from individual projects. Project-specific details are not promises of future outcomes.</p></div><div class="grid three">{portfolioRecords.map(record => <article class="card blog-card"><p class="eyebrow">{record.tags.slice(0,2).join(' · ')}</p><h3><a href={`/portfolio/${record.slug}`}>{record.title}</a></h3><p>{record.seo.description}</p>{record.publishedAt && <p class="blog-meta"><time datetime={record.publishedAt}>{record.publishedAt}</time></p>}<a class="text-link" href={`/portfolio/${record.slug}`}>Read case study ↗</a></article>)}</div></section>}
   {slug === 'privacy-policy' && <article class="prose"><h2>Privacy Notice</h2><p>Islah Web Service respects your privacy and is committed to protecting business and personal data. This privacy notice explains how we collect and process information when you use our website or submit an enquiry.</p><h2>Enquiry and contact handling</h2><p>When you submit an enquiry through our website forms or by email to <a href="mailto:hello@islahwebservice.com">hello@islahwebservice.com</a>, we collect your name, work email address, company name, and project requirements solely to respond to your enquiry, assess project feasibility, and provide quotation details. We do not sell your personal data, rent contact lists, or use enquiry details for unrelated third-party marketing.</p><h2>Safe use and data submission</h2><p>Do not submit confidential client databases, financial credentials, or sensitive personal data through our website forms. Dedicated secure file transfer channels are arranged only after a formal engagement scope and data-processing agreement are confirmed.</p><h2>Website operations and technical logs</h2><p>Our website hosting infrastructure processes standard HTTP request logs (including IP address, browser user-agent, and access timestamps) for security monitoring, abuse prevention, and rate-limiting purposes.</p><h2>Your rights</h2><p>You may request access to, correction of, or deletion of your enquiry data at any time by contacting <a href="mailto:hello@islahwebservice.com">hello@islahwebservice.com</a>.</p></article>}
   {slug === 'terms' && <article class="prose"><h2>Website Terms of Service</h2><p>This website provides service information, technical guidance, and an enquiry channel for Islah Web Service. Submitting an enquiry does not create a binding service contract, reserve calendar time, or guarantee project acceptance.</p><h2>Commercial engagements</h2><p>All client engagements—including One-Time Outbound Setup, Ongoing Campaign Management, and Standalone Prospect Research—are governed by a separately executed written agreement detailing scope, deliverables, acceptance criteria, commercial fees, and third-party software responsibilities.</p><h2>Service boundaries &amp; performance</h2><p>Criteria-matched prospect research documents observable company and role information against agreed parameters; it does not constitute active buyer intent or guaranteed purchasing authority. Email verification reduces bounce risk but does not guarantee 100% inbox deliverability, open rates, replies, meetings, or revenue.</p><h2>Client responsibilities</h2><p>Clients are solely responsible for verifying the legal eligibility of outbound campaigns within their target jurisdictions (including compliance with GDPR, PECR, and CAN-SPAM regulations), reviewing message copy prior to sending, and maintaining suppression lists.</p><h2>Safe use</h2><p>Do not transmit credentials, passwords, or confidential customer databases through website contact forms. All secure data transfers must be pre-arranged under written agreement.</p></article>}
 </div>}

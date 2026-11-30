@@ -75,6 +75,6 @@ Every verified record should carry a verification date, so your team knows what 
 
 ## What We Deliver
 
-At Islah Web Service, CRM-ready formatting is the final step of every project: deduplicated, standardized, verified records delivered in your format with your custom columns. We build the data; your team controls the outreach.
+At Islah Web Service, CRM-ready formatting is the final step of every project: deduplicated, standardized, verified records delivered in your format with your custom columns. For standalone research, your team manages outreach. For ongoing campaign support, explore our [managed outbound service](/ongoing-management).
 
 See a sample of the deliverable with a [free prospect research sample](/request-sample), or read about the enrichment side in our [contact enrichment guide](/blog/contact-enrichment-guide) and the full [B2B prospect research services](/b2b-prospect-research).

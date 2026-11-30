@@ -67,4 +67,4 @@ ABM data decays quickly — roles change, companies restructure, and accounts me
 
 ## The Research and Data Stage
 
-At Islah Web Service, account-based research is the research and data stage of ABM: we research named accounts, map the buying committee, enrich and verify contacts, and deliver CRM-ready records with verification dates. We build the data; your team runs the programs. If you'd like to see the quality of the deliverable, [request a free prospect research sample](/request-sample), or start with the full [B2B prospect research services](/b2b-prospect-research) overview.
+At Islah Web Service, account-based research is the research and data stage of ABM: we research named accounts, map the buying committee, enrich and verify contacts, and deliver CRM-ready records with verification dates. For standalone research, your team manages outreach. For ongoing campaign support, explore our [managed outbound service](/ongoing-management). If you'd like to see the quality of the deliverable, [request a free prospect research sample](/request-sample), or start with the full [B2B prospect research services](/b2b-prospect-research) overview.
