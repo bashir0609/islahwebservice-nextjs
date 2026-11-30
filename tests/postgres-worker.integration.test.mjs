@@ -57,6 +57,6 @@ test('PostgreSQL migration permissions and RLS deny public roles', {skip:!allowe
   try {
     const functions=await admin.query("select routine_name from information_schema.routines where routine_schema='public' and routine_name like '%rebuild_enquiry%'"); assert.ok(functions.rowCount>=3);
     await admin.query('set role anon'); await assert.rejects(admin.query('select * from rebuild_private.enquiries')); await admin.query('reset role');
-    const forced=await admin.query("select relname,relforcerowsecurity from pg_class join pg_namespace on pg_namespace.oid=relnamespace where nspname='rebuild_private'"); assert.ok(forced.rows.every(row=>row.relforcerowsecurity));
+    const forced=await admin.query("select relname,relforcerowsecurity from pg_class join pg_namespace on pg_namespace.oid=relnamespace where nspname='rebuild_private' and relkind in ('r','p')"); assert.ok(forced.rowCount>0, 'Expected private tables'); assert.deepEqual(forced.rows.filter(row=>!row.relforcerowsecurity).map(row=>row.relname), [], 'Every private table must force RLS');
   } finally {await admin.end();}
 });
