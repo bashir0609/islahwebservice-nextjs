@@ -32,6 +32,12 @@ jobs:
         if: always()
         run: npm audit fix --dry-run --ignore-scripts --json > dependency-remediation.json
         continue-on-error: true
+      - name: Evaluate development tooling upgrades
+        if: always()
+        continue-on-error: true
+        run: |
+          npm view eslint@latest version peerDependencies --json
+          npm view typescript-eslint@8.74.0 version peerDependencies --json
       - name: Generate compatible lockfile remediation candidate
         if: always()
         continue-on-error: true
