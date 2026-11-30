@@ -1,8 +1,8 @@
 export const site = {
   name: 'Islah Web Service',
   canonical: 'https://www.islahwebservice.com',
-  headline: 'B2B Lead Generation, Built and Managed Around Your Business',
-  subheading: 'Find your ideal customers, build a professional outbound email system, or let Islah manage your ongoing prospect research and outreach.',
+  headline: 'B2B Lead Generation & Cold Email Outreach Services',
+  subheading: 'Get a custom list of your target accounts and decision-makers, have your cold email system set up once, or let Islah manage your outreach each month.',
 };
 
 export const primaryNav = [
@@ -300,8 +300,8 @@ export const enquiryPages = [
     slug: 'free-consultation',
     kind: 'consultation',
     metaTitle: 'B2B Outbound Lead Gen Consultation | Islah Web Service',
-    title: 'Book a Consultation for B2B Outbound Lead Generation',
-    description: 'Request a consultation about One-Time Outbound Setup, Ongoing Campaign Management, or custom prospect research. We review feasibility and commercial fit.',
-    tips: ['Your current outbound approach', 'Target audience and customer criteria', 'Internal resources for sales follow-up'],
+    title: 'Request a B2B Lead Generation Consultation',
+    description: 'Tell us whether you need a cold email system set up, ongoing campaign management, or a custom prospect list. We’ll review your goals and follow up to discuss the scope.',
+    tips: ['The service you’re interested in', 'Your target companies, markets, and roles', 'Your current outreach setup or research needs'],
   },
 ] as const;

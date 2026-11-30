@@ -58,14 +58,25 @@ for (const [path, nodes] of pages) {
   }
   for (const image of tag('img')) assert.ok(Object.hasOwn(image.attribs, 'alt'), `${path}: missing alt`);
 }
-assert.equal(text(pages.get('/').find(n => n.name === 'h1')).replace(/\s+/g, ' ').trim(), 'B2B Lead Generation, Built and Managed Around Your Business');
+const home = pages.get('/');
+assert.equal(text(home.find(n => n.name === 'h1')).replace(/\s+/g, ' ').trim(), 'B2B Lead Generation & Cold Email Outreach Services');
+const hero = elements(home.find(n => n.attribs?.['aria-labelledby'] === 'hero-title'));
+for (const [label, href] of [
+  ['Discuss Your Project', '/free-consultation'],
+  ['Request a Free Prospect Sample', '/request-sample'],
+]) {
+  assert.ok(hero.some(n => n.name === 'a' && n.attribs.href === href && text(n).startsWith(label)), `Missing homepage CTA: ${label}`);
+}
+const featuredCaseStudy = home.find(n => n.attribs?.['aria-labelledby'] === 'featured-case-title');
+assert.ok(featuredCaseStudy, 'Homepage must feature a published case study');
 for (const path of ['/contact', '/request-sample', '/free-consultation']) {
   const nodes = pages.get(path);
   assert.ok(nodes.some(node => node.name === "form"), `${path}: functional form must render in builds`);
   assert.ok(nodes.some(node => node.name === 'a' && node.attribs.href?.startsWith('mailto:hello@islahwebservice.com')), `${path}: verified email contact missing`);
 }
-const dashboard = pages.get('/').find(n => n.name === 'figure' && n.attribs['data-md-exclude'] === 'true');
+const dashboard = home.find(n => n.name === 'figure' && n.attribs['data-md-exclude'] === 'true');
 assert.ok(dashboard, 'Dashboard must be excluded from future machine extraction');
+assert.ok(home.indexOf(featuredCaseStudy) < home.indexOf(dashboard), 'Published case study should precede the dashboard illustration');
 assert.ok(text(dashboard).includes('fictional data, not Islah results'), 'Illustration disclosure must remain adjacent to demo data');
 const sitemap = await readFile(resolve(root, 'sitemap.xml'), 'utf8');
 const sitemapPaths = [...sitemap.matchAll(/<loc>https:\/\/www\.islahwebservice\.com([^<]*)<\/loc>/g)].map(match => match[1] || '/');
