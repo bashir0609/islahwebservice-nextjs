@@ -19,6 +19,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm audit --omit=dev --audit-level=moderate
+      - name: Test patched development tooling
+        run: |
+          npm install --save-dev --save-exact --ignore-scripts eslint@10.16.0 typescript-eslint@8.74.0
+          npm run lint
+          npm audit --audit-level=moderate
+          git diff -- package.json package-lock.json > development-remediation.patch
       - run: npm run check
       - run: npm test
       - run: npm run build
@@ -52,6 +58,7 @@ jobs:
           path: |
             dependency-remediation.json
             dependency-lockfile.patch
+            development-remediation.patch
           retention-days: 7
       - uses: actions/upload-artifact@v5
         if: always()
