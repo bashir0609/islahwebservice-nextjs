@@ -12,15 +12,24 @@ jobs:
     env:
       PUBLIC_SITE_INDEXABLE: 'false'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
       - run: npm run check
       - run: npm test
       - run: npm run build
       - run: npm run qa:build
       - run: npx playwright install --with-deps chromium
       - run: npm run qa:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-qa-screenshots
+          path: artifacts/*.png
+          if-no-files-found: ignore
+          retention-days: 7
