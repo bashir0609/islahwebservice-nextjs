@@ -152,8 +152,8 @@ test('integration adapters are explicit no-ops', async () => {
 
 test('emailSender capability delivers in production and deduplicates identically', async () => {
   let deliveryCalls = 0;
-  const received: Array<Parameters<NonNullable<Parameters<typeof createEnquiryHandler>[0]['emailSender']>>[0]> = [];
-  const mockEmailSender: NonNullable<Parameters<typeof createEnquiryHandler>[0]['emailSender']> = async (data) => {
+  const received: Array<Parameters<NonNullable<NonNullable<Parameters<typeof createEnquiryHandler>[0]>['emailSender']>>[0]> = [];
+  const mockEmailSender: NonNullable<NonNullable<Parameters<typeof createEnquiryHandler>[0]>['emailSender']> = async (data) => {
     deliveryCalls++;
     received.push(data);
     return { ok: true, id: 'msg_123' };
