@@ -8,7 +8,17 @@ const canonical = new URL(Astro.url.pathname, 'https://www.islahwebservice.com')
 const fullTitle = title.includes('Islah Web Service') ? title : `${title} | Islah Web Service`;
 const indexable = import.meta.env.PUBLIC_SITE_INDEXABLE === 'true';
 const robots = indexable && !noindex ? 'index,follow' : 'noindex,nofollow';
-const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: canonical };
+const origin = 'https://www.islahwebservice.com';
+const organizationId = origin + '/#organization';
+const websiteId = origin + '/#website';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': organizationId, name: 'Islah Web Service', url: origin, logo: origin + '/Islah-logo.png' },
+    { '@type': 'WebSite', '@id': websiteId, name: 'Islah Web Service', url: origin, publisher: { '@id': organizationId } },
+    { '@type': 'WebPage', '@id': canonical + '#webpage', name: title, description, url: canonical, isPartOf: { '@id': websiteId } },
+  ],
+};
 ---
 <!DOCTYPE html>
 <html lang="en">
