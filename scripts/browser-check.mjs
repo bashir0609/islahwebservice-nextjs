@@ -66,13 +66,13 @@ try {
     assert.equal(await page.locator('.hero-copy').evaluate(el => getComputedStyle(el).animationName), 'none');
     assert.equal(await page.locator('.dashboard-shell').evaluate(el => getComputedStyle(el).transform), 'none');
   await page.screenshot({ path: 'artifacts/home-desktop.png', fullPage: true });
-  await page.locator('.hero-frame').screenshot({ path: 'artifacts/hero-desktop.png' });
+  await page.locator('.reference-hero').screenshot({ path: 'artifacts/hero-desktop.png' });
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.screenshot({ path: 'artifacts/home-tablet.png', fullPage: true });
-  await page.locator('.hero-frame').screenshot({ path: 'artifacts/hero-tablet.png' });
+  await page.locator('.reference-hero').screenshot({ path: 'artifacts/hero-tablet.png' });
   await page.setViewportSize({ width: 375, height: 900 });
   await page.screenshot({ path: 'artifacts/home-mobile.png', fullPage: true });
-  await page.locator('.hero-frame').screenshot({ path: 'artifacts/hero-mobile.png' });
+  await page.locator('.reference-hero').screenshot({ path: 'artifacts/hero-mobile.png' });
   assert.deepEqual(accessibilityFailures, [], 'Accessibility violations across tested routes');
   console.log('PASS: 35 route/viewport checks; menu, FAQ, local mock form, missing-route 404; zero browser exceptions; axe WCAG A/AA checks on four routes. External requests blocked.');
 } finally {
