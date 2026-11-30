@@ -31,11 +31,20 @@ jobs:
         if: always()
         run: npm audit fix --dry-run --ignore-scripts --json > dependency-remediation.json
         continue-on-error: true
+      - name: Generate compatible lockfile remediation candidate
+        if: always()
+        continue-on-error: true
+        run: |
+          npm audit fix --package-lock-only --ignore-scripts || true
+          git diff -- package-lock.json > dependency-lockfile.patch
+          git restore -- package-lock.json
       - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: dependency-remediation
-          path: dependency-remediation.json
+          path: |
+            dependency-remediation.json
+            dependency-lockfile.patch
           retention-days: 7
       - uses: actions/upload-artifact@v5
         if: always()
