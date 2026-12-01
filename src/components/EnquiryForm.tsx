@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react';
 import FormFeedback from './FormFeedback';
+import { trackEnquirySubmission } from '../analytics/browser';
 import { parseEnquirySuccess } from './enquiry-response';
 
 export type EnquiryKind = 'research' | 'campaign' | 'contact' | 'consultation' | 'setup' | 'management';
@@ -81,6 +82,7 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
         const errorDetail = (result as { error?: string })?.error;
         throw new Error(errorDetail || 'Unexpected response');
       }
+      trackEnquirySubmission({kind:selectedKind, sourcePage:effectiveSource, requestKey:request.current.key, mode:success.mode});
       setState('success');
       setMessage(success.message);
       form.reset();

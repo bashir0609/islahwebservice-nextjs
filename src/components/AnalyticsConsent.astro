@@ -1,0 +1,39 @@
+---
+import {GTM_CONTAINER_ID} from '../analytics/controller';
+const enabled = import.meta.env.PROD && import.meta.env.PUBLIC_SITE_INDEXABLE === 'true';
+---
+<div data-analytics-consent data-analytics-enabled={String(enabled)} data-gtm-container={GTM_CONTAINER_ID}>
+  <div class="analytics-preferences">
+    <button type="button" data-analytics-settings hidden aria-controls="analytics-choice" aria-expanded="false">Cookie settings</button>
+  </div>
+  <section id="analytics-choice" data-analytics-banner hidden aria-labelledby="analytics-title" class="analytics-choice">
+    <h2 id="analytics-title">Your analytics choice</h2>
+    <p>With your permission, we use Google Analytics through Google Tag Manager to understand website visits and successful enquiries. Optional analytics stay off until you allow them. Your enquiry works either way.</p>
+    <p><a href="/privacy-policy">Read our privacy notice</a></p>
+    <p data-analytics-status role="status" class="analytics-status"></p>
+    <div class="analytics-actions">
+      <button type="button" class="button secondary" data-analytics-reject>Keep analytics off</button>
+      <button type="button" class="button secondary" data-analytics-accept>Allow analytics</button>
+    </div>
+  </section>
+  <noscript><p class="analytics-noscript">Optional analytics are disabled without JavaScript.</p></noscript>
+</div>
+<script>
+  import {initializeAnalytics} from '../analytics/browser';
+  initializeAnalytics();
+</script>
+<style>
+  [hidden] { display: none !important; }
+  .analytics-preferences,.analytics-noscript { text-align:center; margin:0; padding:.5rem 1rem; font-size:.875rem; }
+  .analytics-preferences:has(button[hidden]) { display:none; }
+  .analytics-preferences button { border:0; background:transparent; color:#39473c; text-decoration:underline; font:inherit; cursor:pointer; padding:.5rem; }
+  .analytics-choice { position:fixed; inset:auto 1rem 1rem; z-index:100; max-width:44rem; margin-left:auto; background:#fff; color:#1d2d22; border:1px solid #617a66; border-radius:1rem; padding:1.25rem; box-shadow:0 .5rem 2rem #182c2526; max-height:80vh; overflow:auto; }
+  .analytics-choice h2 { font-size:1.25rem; margin:0 0 .5rem; }
+  .analytics-choice p { font-size:1rem; line-height:1.5; margin:.5rem 0; }
+  .analytics-choice a { color:#1d4c2d; text-decoration:underline; }
+  .analytics-choice .analytics-status { font-size:.875rem; }
+  .analytics-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1rem; }
+  .analytics-actions button { flex:1 1 12rem; justify-content:center; cursor:pointer; }
+  .analytics-actions button:disabled { cursor:default; opacity:.6; }
+  button:focus-visible { outline:3px solid #1d4c2d; outline-offset:3px; }
+</style>

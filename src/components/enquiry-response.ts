@@ -3,7 +3,7 @@ export type EnquirySuccess = { mode: 'mock' | 'persistence' | 'delivered'; messa
 export function parseEnquirySuccess(status: number, value: unknown): EnquirySuccess | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const body = value as Record<string, unknown>;
-  if (status === 200 && body.ok === true && (body.delivered === true || body.mode === 'delivered')) {
+  if (status === 200 && body.ok === true && body.delivered === true && (body.mode === undefined || body.mode === 'delivered') && body.sent !== false) {
     return {
       mode: 'delivered',
       message: typeof body.message === 'string'
