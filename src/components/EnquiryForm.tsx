@@ -108,7 +108,7 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
   return (
     <form action={`/api/${selectedKind}`} method="post" onSubmit={submit} className="enquiry-form" aria-busy={state === 'pending'}>
       <p className="notice" id="form-notice">
-        Please share your verified business details. We respect your privacy and will never share your information. No marketing emails or automated outreach are sent from this form.
+        Please share your business details so we can respond to your enquiry. We use secure email and contact-management services to handle your request. Submitting this form does not subscribe you to marketing emails or automated outreach.
       </p>
 
       <input type="hidden" name="source_page" value={effectiveSource} />

@@ -92,12 +92,14 @@ export async function sendEnquiryNotification(
   }
   const to = Array.from(recipients);
 
-  const { kind, enquiry, idempotencyKey } = payload;
+  const { kind, enquiry } = payload;
+  const idempotencyKey = payload.idempotencyKey?.toLowerCase();
   const kindLabel = KIND_LABELS[kind] ?? kind;
   const companyClean = enquiry.company?.trim() ?? '';
   const websiteClean = safeUrl(enquiry.website);
   const sourceClean = enquiry.source_page?.trim() ?? '/contact';
-  const timeString = new Date().toUTCString();
+  // The body must stay identical across instances/retries for provider idempotency.
+  // Delivery timestamps are recorded by the email provider itself.
 
   const subject = `New Website Enquiry: ${kindLabel} from ${enquiry.name}${companyClean ? ` (${companyClean})` : ''}`;
 
@@ -111,7 +113,6 @@ export async function sendEnquiryNotification(
     `Website:          ${websiteClean || 'Not provided'}`,
     `Source Page:      ${sourceClean}`,
     `Reference Key:    ${idempotencyKey || 'N/A'}`,
-    `Timestamp:        ${timeString}`,
     ``,
     `PROJECT MESSAGE / REQUIREMENTS:`,
     `----------------------------------------`,
@@ -178,7 +179,7 @@ export async function sendEnquiryNotification(
 
         <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid #f0f0f0; font-size: 12px; color: #777777; text-align: center;">
           <p style="margin: 0;">Hit <strong>Reply</strong> to email <a href="mailto:${escapeHtml(enquiry.email)}" style="color: #ff4d1c;">${escapeHtml(enquiry.email)}</a> directly.</p>
-          <p style="margin: 6px 0 0; color: #999999;">Submitted on ${escapeHtml(timeString)} via islahwebservice.com</p>
+          <p style="margin: 6px 0 0; color: #999999;">Submitted via islahwebservice.com. Receipt time is recorded in the email delivery log.</p>
         </div>
       </td>
     </tr>
@@ -196,6 +197,7 @@ export async function sendEnquiryNotification(
       headers: {
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
+        ...(idempotencyKey ? { 'Idempotency-Key': `iws-enquiry/${idempotencyKey.toLowerCase()}` } : {}),
       },
       body: JSON.stringify({
         from,
@@ -209,15 +211,14 @@ export async function sendEnquiryNotification(
     }).finally(() => clearTimeout(timeout));
 
     if (!response.ok) {
-      const errJson = await response.json().catch(() => ({}));
-      console.error('[Resend Service Error]', response.status, errJson);
+      console.error('[Resend Service Error]', response.status);
       return { ok: false, error: 'resend_api_rejected' };
     }
 
     const result = await response.json().catch(() => ({}));
     return { ok: true, id: result.id };
-  } catch (error) {
-    console.error('[Resend Service Network Error]', error instanceof Error ? error.message : error);
+  } catch {
+    console.error('[Resend Service Network Error]');
     return { ok: false, error: 'resend_network_failure' };
   }
 }

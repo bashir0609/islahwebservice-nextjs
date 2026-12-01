@@ -1,6 +1,7 @@
 import { createHmac, randomBytes } from 'node:crypto';
 import { z } from 'zod';
 import { PersistenceUnavailable, type EnquiryPersistence } from './persistence';
+import type { BrevoEnquiry, BrevoSyncOutcome } from './brevo-enquiries';
 
 export const kinds = ['research', 'campaign', 'contact', 'consultation', 'setup', 'management'] as const;
 export type EnquiryKind = (typeof kinds)[number];
@@ -117,6 +118,7 @@ export interface HandlerOptions {
     enquiry: EnquiryInput;
     idempotencyKey: string;
   }) => Promise<{ ok: boolean; id?: string; error?: string }>;
+  crmSync?: (data: BrevoEnquiry) => Promise<BrevoSyncOutcome>;
 }
 
 /**
@@ -130,6 +132,7 @@ export function createEnquiryHandler(options: HandlerOptions = {}) {
   const secret = randomBytes(32);
   const digest = (value: string) => createHmac('sha256', secret).update(value).digest('hex');
   const entries = new Map<string, { fingerprint: string; expires: number }>();
+  const pending = new Map<string, { fingerprint: string; delivery: Promise<{ ok: boolean; id?: string; error?: string }> }>();
   let windowStart = now();
   let requests = 0;
 
@@ -197,6 +200,8 @@ export function createEnquiryHandler(options: HandlerOptions = {}) {
       for (const [storedKey, entry] of entries) if (entry.expires <= time) entries.delete(storedKey);
       const existing = entries.get(keyHash);
       if (existing && existing.fingerprint !== fingerprint) throw new HttpError(409, 'idempotency_conflict');
+      const flight = pending.get(keyHash);
+      if (flight && flight.fingerprint !== fingerprint) throw new HttpError(409, 'idempotency_conflict');
 
       if (hasEmailDelivery) {
         if (existing) {
@@ -207,18 +212,29 @@ export function createEnquiryHandler(options: HandlerOptions = {}) {
           });
         }
 
-        const delivery = await options.emailSender!({
-          kind,
-          enquiry: parsed.data,
-          idempotencyKey: key,
-        });
+        if (!flight && entries.size + pending.size >= MAX_ENTRIES) throw new HttpError(503, 'capacity_reached');
+        const data = { kind, enquiry: parsed.data, idempotencyKey: key };
+        const deliver = async () => {
+          const receipt = await options.emailSender!(data);
+          if (receipt.ok) {
+            entries.set(keyHash, { fingerprint, expires: now() + TTL });
+            if (options.crmSync) {
+              // Existing email notification is the fallback when CRM is unavailable or requires review.
+              // Never log enquiry fields, provider bodies, credentials or contact identifiers.
+              try { console.info('[IWS CRM]', await options.crmSync(data)); }
+              catch { console.info('[IWS CRM]', 'unavailable'); }
+            }
+          }
+          return receipt;
+        };
+        const deliveryPromise = flight?.delivery ?? deliver();
+        if (!flight) pending.set(keyHash, { fingerprint, delivery: deliveryPromise });
+        const delivery = await deliveryPromise.finally(() => pending.delete(keyHash));
 
         if (!delivery.ok) {
-          console.error('[Enquiry Server] Delivery error:', delivery.error);
+          console.error('[Enquiry Server] Delivery failed');
           throw new HttpError(500, 'delivery_failed');
         }
-
-        entries.set(keyHash, { fingerprint, expires: time + TTL });
 
         return response(200, {
           ok: true, mode: 'delivered', delivered: true, kind,

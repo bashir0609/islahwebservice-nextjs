@@ -1,6 +1,7 @@
 import { createEnquiryHandler, type EnquiryKind, type EnquiryInput } from './enquiries';
 import { createSupabasePersistence, type SafePersistenceEvent } from './persistence';
 import { sendEnquiryNotification } from './resend-service';
+import { createBrevoEnquirySync } from './brevo-enquiries';
 
 export interface PersistenceApprovals {
   persistenceReviewed: boolean;
@@ -12,6 +13,7 @@ export function createRuntimeHandler(
   approvals: PersistenceApprovals = { persistenceReviewed: false, migrationReviewed: false },
   dependencies: { fetch: typeof fetch; log?: (event: SafePersistenceEvent) => void } = { fetch: globalThis.fetch },
 ) {
+  const crmSync = env.VERCEL_ENV === 'production' ? createBrevoEnquirySync(env, dependencies) : undefined;
   const hasResend = typeof env.RESEND_API_KEY === 'string' && env.RESEND_API_KEY.startsWith('re_');
   const emailSender = hasResend
     ? (data: { kind: EnquiryKind; enquiry: EnquiryInput; idempotencyKey: string }) =>
@@ -28,6 +30,7 @@ export function createRuntimeHandler(
     vercelEnvironment: env.VERCEL_ENV,
     mode: env.REBUILD_INTEGRATION_MODE,
     emailSender,
+    crmSync,
   });
   if (env.REBUILD_INTEGRATION_MODE !== 'persistence' || env.REBUILD_PERSISTENCE_ENABLED !== 'true' ||
       !approvals.persistenceReviewed || !approvals.migrationReviewed) return closed();
