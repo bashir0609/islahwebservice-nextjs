@@ -65,3 +65,14 @@ test('both site layouts include the same consent controller and no unconditional
   }
   const form=readFileSync('src/components/EnquiryForm.tsx','utf8');assert.ok(form.indexOf('trackEnquirySubmission({')>form.indexOf('if (!response.ok || !success)'));assert.ok(form.indexOf('trackEnquirySubmission({')<form.indexOf('request.current = null'));
 });
+
+test('cross-tab revocation applies without rewriting preferences or replaying a submission',()=>{
+  const h=harness();h.controller.choose('granted');const denied=JSON.stringify({version:1,choice:'denied',expires:1001});h.storage.set(CONSENT_KEY,denied);h.controller.refresh();assert.equal(h.controller.choice,'denied');assert.equal(h.controller.trackSubmission(evidence),false);assert.equal(h.storage.get(CONSENT_KEY),denied);assert.equal(h.loads,1);
+});
+
+test('GA opt-out flags cover published and loaded measurement IDs without changing unrelated state',async()=>{
+  const {setGoogleAnalyticsCollection}=await import('../src/analytics/collection');const target:Record<string,unknown>={enquiryDraft:'preserved'};
+  setGoogleAnalyticsCollection(target,false,['https://www.googletagmanager.com/gtag/js?id=G-EXAMPLE123','https://evil.test/gtag/js?id=G-UNRELATED']);
+  for(const id of ['G-8LYMMW6FCY','G-8EVE8S3N0G','G-EXAMPLE123'])assert.equal(target['ga-disable-'+id],true);
+  assert.equal(target['ga-disable-G-UNRELATED'],undefined);assert.equal(target.enquiryDraft,'preserved');setGoogleAnalyticsCollection(target,true);assert.equal(target['ga-disable-G-8LYMMW6FCY'],false);
+});

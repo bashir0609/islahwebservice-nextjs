@@ -4,7 +4,7 @@ This repair uses the existing `master` branch and existing production Vercel pro
 
 ## Visitor choice
 
-The shared site and editorial layouts render the same optional analytics control. Google Tag Manager loads once after an affirmative analytics choice, on the two production hostnames only, and only in an indexable production build. Unknown, rejected, expired and browser privacy-control choices leave analytics disabled. Preferences expire after 180 days. Withdrawing a previous grant clears common Google Analytics cookies and reloads the page to unload tag code. Cross-tab preference changes reload other open tabs. Enquiries work regardless of the analytics choice.
+The shared site and editorial layouts render the same optional analytics control. Google Tag Manager loads once after an affirmative analytics choice, on the two production hostnames only, and only in an indexable production build. Unknown, rejected, expired and browser privacy-control choices leave analytics disabled. Preferences expire after 180 days. Withdrawing a previous grant sets the Google Analytics opt-out flags before updating consent and clears common Google Analytics cookies. The current form and its entries are preserved. Cross-tab preference changes apply without reloading other open tabs. New page loads remain free of GTM while consent is denied. Enquiries work regardless of the analytics choice.
 
 The basic consent defaults deny analytics and advertising storage before any GTM request. Granting optional analytics enables analytics storage; advertising storage, advertising user data and advertising personalisation remain denied. No unconditional noscript tracking iframe is inserted, because it would load the container without the visitor's analytics choice.
 

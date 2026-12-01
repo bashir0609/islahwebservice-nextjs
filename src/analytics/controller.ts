@@ -30,6 +30,7 @@ interface AnalyticsDependencies {
   storage: Pick<Storage, 'getItem' | 'setItem'>;
   command: (...args: unknown[]) => void;
   load: () => void;
+  setCollectionEnabled?: (enabled:boolean) => void;
   push: (event: Record<string, string>) => void;
 }
 const denied = {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied'};
@@ -40,18 +41,21 @@ export function createAnalyticsController(deps: AnalyticsDependencies) {
   const seen = new Set<string>();
   let loaded = false;
   let choice: ConsentChoice | null = null;
-  try {
-    const saved = JSON.parse(deps.storage.getItem(CONSENT_KEY) ?? 'null');
-    if (saved?.version === 1 && ['granted', 'denied'].includes(saved.choice) &&
-        typeof saved.expires === 'number' && saved.expires > now() && saved.expires <= now() + CONSENT_LIFETIME) {
-      choice = saved.choice;
-    }
-  } catch { /* Unavailable preference storage leaves optional analytics off. */ }
-  if (deps.privacyControl) choice = 'denied';
+  const readChoice = (): ConsentChoice | null => {
+    if (deps.privacyControl) return 'denied';
+    try {
+      const saved = JSON.parse(deps.storage.getItem(CONSENT_KEY) ?? 'null');
+      if (saved?.version === 1 && ['granted', 'denied'].includes(saved.choice) &&
+          typeof saved.expires === 'number' && saved.expires > now() && saved.expires <= now() + CONSENT_LIFETIME) return saved.choice;
+    } catch { /* Unavailable preference storage leaves optional analytics off. */ }
+    return null;
+  };
+  choice = readChoice();
   if (enabled) deps.command('consent', 'default', {...denied});
   const apply = () => {
     if (!enabled) return;
     const grant = choice === 'granted' && !deps.privacyControl;
+    deps.setCollectionEnabled?.(grant);
     deps.command('consent', 'update', {...denied, analytics_storage: grant ? 'granted' : 'denied'});
     if (grant && !loaded) {
       // Only one loader is scheduled per page, including repeated preference changes.
@@ -65,6 +69,7 @@ export function createAnalyticsController(deps: AnalyticsDependencies) {
     get choice() { return choice; },
     get loaded() { return loaded; },
     get privacyControl() { return Boolean(deps.privacyControl); },
+    refresh() { choice = readChoice(); apply(); },
     choose(next: ConsentChoice) {
       if (!['granted', 'denied'].includes(next)) return;
       choice = deps.privacyControl ? 'denied' : next;

@@ -1,3 +1,4 @@
+import {setGoogleAnalyticsCollection} from './collection';
 import {CONSENT_KEY, createAnalyticsController, GTM_CONTAINER_ID, type AnalyticsController, type SubmissionEvidence} from './controller';
 
 declare global {
@@ -33,6 +34,7 @@ export function initializeAnalytics() {
       // eslint-disable-next-line prefer-rest-params
       if (operation && action && settings) (window.dataLayer ??= []).push(arguments);
     },
+    setCollectionEnabled:enabled=>setGoogleAnalyticsCollection(window, enabled, Array.from(document.scripts).map(script=>script.src)),
     load:() => {
       if (document.querySelector('script[data-islah-gtm]')) return;
       (window.dataLayer ??= []).push({'gtm.start':Date.now(), event:'gtm.js'});
@@ -58,20 +60,20 @@ export function initializeAnalytics() {
     (controller.privacyControl ? reject : accept).focus();
   };
   const choose = (choice:'granted'|'denied') => {
-    const wasLoaded = controller.loaded;
     controller.choose(choice); update();
     banner.hidden = true;
     settings.setAttribute('aria-expanded', 'false');
     settings.focus();
     if (controller.choice === 'denied') {
       clearAnalyticsCookies();
-      // Unload all already-running tag code after withdrawal. The saved denial
-      // keeps analytics off on the next page; enquiry functionality is unaffected.
-      if (wasLoaded) location.reload();
+      // Collection is disabled before the consent update; retain the current
+      // page so an unfinished enquiry is never discarded by a preference change.
     }
   };
   window.addEventListener('storage', event=>{
-    if (event.key === CONSENT_KEY) location.reload();
+    if (event.key !== CONSENT_KEY) return;
+    controller.refresh(); update();
+    if (controller.choice !== 'granted') clearAnalyticsCookies();
   });
   settings.addEventListener('click', show);
   accept.addEventListener('click', ()=>choose('granted'));
