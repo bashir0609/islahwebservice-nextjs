@@ -221,6 +221,10 @@ const related = detail.relatedSlugs
       <div class="section-intro">
         <p class="eyebrow">RELATED SERVICES</p>
         <h2 id="related-title">Explore complementary outbound capabilities.</h2>
+        {['b2b-prospect-research', 'contact-enrichment'].includes(service.slug) && <>
+          <p>Once your records are ready, agree the next stage separately: <a href="/email-infrastructure">email infrastructure setup</a> covers sending domains and authentication, while <a href="/cold-email-marketing">cold email copywriting and strategy</a> turns the audience brief into approved messages. For a complete build and handover, compare <a href="/one-time-setup">One-Time Outbound Setup</a>.</p>
+          <p>If you need operational support after launch, review <a href="/campaign-management">campaign management and reply handling</a>. <a href="/appointment-setting">Appointment setting and coordination</a> is scoped around agreed qualification criteria after a positive response; researched contacts do not imply interest or a booked meeting.</p>
+        </>}
       </div>
       <div class="related-grid">
         {related.map(item => (

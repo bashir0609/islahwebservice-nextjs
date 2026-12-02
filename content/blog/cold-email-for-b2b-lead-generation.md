@@ -67,6 +67,8 @@ One ask, easy to say yes to: "Worth a 15-minute call this week?" Don't ask for a
 
 ## The Sequence Matters More Than the Email
 
+If your team needs help turning an audience brief into subject lines, messages and follow-ups, our [cold email copywriting and strategy service](/cold-email-marketing) scopes those sequences for client review before sending.
+
 Most replies come from follow-ups, not the first send. A standard high-performing sequence looks like:
 
 1. **Day 0** — the initial email
@@ -88,9 +90,13 @@ Great copy means nothing if your emails never reach the inbox. Protect your send
 
 Before launching, send a test message from your campaign mailbox to [Email Spam Tester](https://email-spam-tester.com/) to check SPF, DKIM, DMARC, and blocklist status. Its inbox placement test shows whether that message lands in the inbox or spam at the providers tested.
 
+For help configuring client-owned domains, mailboxes and authentication, review our [email infrastructure setup service](/email-infrastructure). If you need the audience, sending setup, sequences and operating documentation built together, compare [One-Time Outbound Setup](/one-time-setup).
+
 A [clean lead list built for cold email](/blog/how-to-build-a-clean-b2b-lead-list-for-cold-email) — verified, deduplicated, and segmented — is the single biggest lever on deliverability and replies.
 
 ## Measure What Matters
+
+Our [campaign management service](/campaign-management) covers approved execution, reply classification and reporting within an agreed scope. Where a positive reply leads to an agreed conversation, [appointment setting and coordination](/appointment-setting) can support scheduling and handoff; replies and meeting counts are not guaranteed.
 
 Track these four numbers every campaign:
 

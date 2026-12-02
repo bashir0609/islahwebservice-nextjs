@@ -81,6 +81,8 @@ A verified list protects your domain reputation and your reply rates. The deeper
 
 ## Prospecting vs. Lead Generation
 
+When the research is ready for outreach, [cold email copywriting and strategy](/cold-email-marketing) can turn the audience brief into approved messages, while [campaign management](/campaign-management) covers execution and reply handling. If an interested contact agrees to a call, [appointment setting and coordination](/appointment-setting) supports scheduling against agreed qualification criteria. A researched account is not evidence of interest, budget or a guaranteed meeting.
+
 Sales prospecting is the *activity* of finding and researching accounts. B2B lead generation is the *system* that produces verified databases on demand — using research workflows to build prospect lists at scale. If prospecting is a firehose, lead generation is the filter that turns it into CRM-ready data.
 
 ## Frequently Asked Questions

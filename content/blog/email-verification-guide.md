@@ -91,4 +91,6 @@ In [contact enrichment](/contact-enrichment) we verify the full record — email
 
 ## Protect Your Deliverability
 
+Verification checks the recipient data; your sending environment needs a separate review. Our [email infrastructure setup service](/email-infrastructure) covers client-owned domains, mailboxes and authentication. For ongoing sending checks and reply handling, review the scope of [campaign management](/campaign-management).
+
 One verification pass protects months of sending reputation. [Request a free sample](/request-sample) and we'll review your list and show you a free verification sample.
