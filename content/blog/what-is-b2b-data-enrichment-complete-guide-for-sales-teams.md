@@ -42,6 +42,9 @@ Low-quality lead scoring
 
 B2B data enrichment helps solve these problems by making your data cleaner, more complete, and more useful.When your sales team knows who the prospect is, what company they work for, what role they have, and whether they match your ideal customer profile, outreach becomes much more effective.
 ## How B2B Data Enrichment Works
+
+For an existing list, agree record matching, duplicate handling and overwrite rules before research starts. Our [B2B contact enrichment and CRM cleanup service](/contact-enrichment) sets out the review areas and the file handoff, including change notes and unresolved records. To scope your dataset, [discuss the fields that need attention](/free-consultation) before arranging a secure transfer.
+
 The process usually starts with an existing list or database. This may come from your CRM, website forms, LinkedIn research, event attendees, scraped company data, or old prospect lists.A typical B2B data enrichment process includes the following steps.
 ## 1. Data Cleaning
 Before adding new data, the existing data needs to be cleaned.This includes removing duplicates, fixing formatting issues, correcting company names, and organizing the file properly.For example:Before:
@@ -275,7 +278,7 @@ Web research and data extraction
 
 Our goal is simple: help your sales team reach the right prospects with accurate and useful data.
 ## Final Thoughts
-B2B data enrichment is not just about adding more information to a spreadsheet. It is about improving the quality of your sales process. With enriched data, your team can target better prospects, personalize outreach, reduce bounce rates, improve CRM accuracy, and save hours of manual research. If your current prospect list is incomplete, outdated, or not ready for outreach, B2B data enrichment can turn it into a clean and verified database. Need help enriching your B2B contact list? [Request a free sample](/request-sample) and we'll show you how to get accurate, verified, and CRM-ready prospect data for your next outreach effort.
+B2B data enrichment is not just about adding more information to a spreadsheet. It is about improving the quality of your sales process. With enriched data, your team can target better prospects, personalize outreach, reduce bounce rates, improve CRM accuracy, and save hours of manual research. If your current prospect list is incomplete, outdated, or not ready for outreach, B2B data enrichment can turn it into a clean and verified database. Need help enriching your B2B contact list? [Discuss your enrichment requirements](/free-consultation) using your approximate record count, column names and the fields that need attention. Agree a secure transfer method before sharing records.
 
 
 

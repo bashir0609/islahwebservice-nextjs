@@ -40,6 +40,8 @@ A record with a verified email and a current title is worth ten records with nam
 
 ## The Enrichment Workflow
 
+Before handing over a dataset, agree how records will be matched, which fields may be changed and how conflicting values will be reviewed. Our [contact enrichment and CRM cleanup service](/contact-enrichment) explains the checks, source notes and exception log included in a scoped file handoff.
+
 A reliable enrichment pipeline follows four stages:
 
 1. **Identify the missing fields** for each record.
@@ -86,4 +88,4 @@ Done properly, yes — enrichment targets business contact data for legitimate s
 
 Choose the starting point that matches your records: [contact enrichment](/contact-enrichment) updates a dataset you supply, while [B2B prospect research and lead list building](/b2b-prospect-research) finds new companies and relevant contacts against your criteria. Both begin by agreeing required fields and reviewing the available evidence.
 
-Accurate data is the foundation of every successful outbound campaign. [Request a free sample](/request-sample) to see how we can enrich and verify your contact database.
+To scope work on your existing database, [discuss your enrichment requirements](/free-consultation). Start with a record count, column names and the fields that need attention; agree a secure transfer method before sharing records.

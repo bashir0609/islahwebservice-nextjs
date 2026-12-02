@@ -91,6 +91,8 @@ In [contact enrichment](/contact-enrichment) we verify the full record — email
 
 ## Protect Your Deliverability
 
+If your file also contains outdated titles, missing company fields or duplicate contacts, review our [contact enrichment and database cleanup service](/contact-enrichment). It combines agreed record checks with source notes and unresolved-field reporting, rather than treating email verification as a complete database audit.
+
 Verification checks the recipient data; your sending environment needs a separate review. Our [email infrastructure setup service](/email-infrastructure) covers client-owned domains, mailboxes and authentication. For ongoing sending checks and reply handling, review the scope of [campaign management](/campaign-management).
 
-One verification pass protects months of sending reputation. [Request a free sample](/request-sample) and we'll review your list and show you a free verification sample.
+[Discuss a verification and cleanup scope](/free-consultation) using your approximate record count and the fields that need attention. Agree a secure transfer method before sharing the file; verification results describe the checks available at the time and do not guarantee delivery.

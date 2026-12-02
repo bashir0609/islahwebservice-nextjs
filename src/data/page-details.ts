@@ -11,6 +11,7 @@ export interface ServiceDetail {
   briefText: string;
   deliverableTitles: string[];
   recordFields?: { field: string; description: string }[];
+  cleanupChecks?: { field: string; description: string }[];
   benefits: string[];
   exclusions: string[];
   clientInput: string;
@@ -110,6 +111,14 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       'Email Verification & Status Flagging',
       'Enriched Dataset with Transparent Audit Log',
     ],
+    cleanupChecks: [
+      { field: 'Record matching and duplicates', description: 'Agree the identifiers used to match records and the rules for resolving duplicate candidates. Ambiguous matches remain visible for review.' },
+      { field: 'Company information', description: 'Research missing or outdated websites, industries, locations and employee ranges for the supplied companies, with sources where available.' },
+      { field: 'Contact roles', description: 'Recheck current employer, job title and professional profile where observable; uncertain or unmatched contacts are flagged.' },
+      { field: 'Business email status', description: 'Record available verification results and check dates. Risky, invalid and unresolved addresses are distinguished from those that passed the available checks.' },
+      { field: 'Conflicting values and gaps', description: 'Apply the agreed overwrite rules, identify conflicting evidence and document fields that could not be resolved.' },
+      { field: 'Reviewable file handoff', description: 'Map the returned spreadsheet to agreed columns and record identifiers, with change notes, source references and exceptions for your team to review before import.' },
+    ],
     benefits: [
       'Retain supplied records while reviewing missing or outdated company and contact fields.',
       'Identify email verification status and unresolved records before your team decides how to use them.',
@@ -132,6 +141,10 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
     faqs: [
       { question: 'Is database enrichment the same as prospect research?', answer: 'No. Enrichment improves records you already own. Prospect research discovers net-new accounts and relevant contacts against agreed criteria, not assumed buying intent.' },
+      { question: 'What do you need to scope an enrichment project?', answer: 'Start with an approximate record count, your column names, the fields that need work, and the CRM or spreadsheet format you use. Agree a secure transfer method before sharing records; do not upload confidential databases through enquiry forms.' },
+      { question: 'Will enrichment overwrite our existing data?', answer: 'Matching, merge and overwrite rules are agreed before work begins. Conflicting values and unresolved matches are documented for review rather than treated as confirmed updates.' },
+      { question: 'Do you update our CRM directly?', answer: 'The standard handoff is a structured file for your team to review and import. Direct CRM access or integration requires a separately agreed scope and authorization; never submit credentials through enquiry forms.' },
+      { question: 'How is contact enrichment priced?', answer: 'Cost depends on record count, missing fields, matching complexity, verification depth and the required handoff format. The work and price are agreed before research starts.' },
       { question: 'Will every missing field be successfully completed?', answer: 'Data availability depends on public and commercial records. Fields that cannot be verified are clearly flagged rather than fabricated.' },
       { question: 'How is data transferred securely?', answer: 'Agree a secure transfer method during scoping, before sharing records. Start with a field inventory and dataset description; do not submit confidential databases or credentials through online forms.' },
       { question: 'Can you append missing direct phone numbers and emails?', answer: 'We append verified direct business emails and corporate phone numbers where observable through verified public and commercial sources. Unresolvable fields remain marked as missing.' },

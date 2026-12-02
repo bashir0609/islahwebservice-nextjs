@@ -38,8 +38,8 @@ const ctaConfig: Record<string, { href: string; label: string; secondaryHref: st
   'contact-enrichment': {
     href: '/free-consultation',
     label: 'Request Enrichment Scope',
-    secondaryHref: '/b2b-prospect-research',
-    secondaryLabel: 'Explore Prospect Research',
+    secondaryHref: '/pricing',
+    secondaryLabel: 'Enrichment Pricing & Scope',
   },
   'email-infrastructure': {
     href: '/one-time-setup',
@@ -161,6 +161,21 @@ const related = detail.relatedSlugs
       </table>
       <p>Review our guides to <a href="/blog/how-to-build-b2b-prospect-lists">building a targeted B2B prospect list</a>, <a href="/blog/how-to-find-decision-makers-in-b2b-companies">finding relevant decision-makers</a> and <a href="/blog/email-verification-guide">understanding email verification status</a> when preparing your brief.</p>
       <p>Already have the company or contact records? <a href="/contact-enrichment">Contact enrichment and database cleanup</a> may be the better starting point. For new-account research, <a href="/request-sample">request a prospect sample</a> to review criteria fit and field coverage.</p>
+    </section>}
+
+    {detail.cleanupChecks && <section class="service-section research-records" aria-labelledby="cleanup-checks-title">
+      <div class="section-intro">
+        <p class="eyebrow">YOUR EXISTING DATASET</p>
+        <h2 id="cleanup-checks-title">What gets checked in a contact enrichment project?</h2>
+        <p>Start with the records you already hold and the gaps you want to resolve. Agree matching rules, protected fields and acceptance criteria before any cleanup or research begins.</p>
+      </div>
+      <table class="research-fields">
+        <caption>Checks to agree for your supplied records</caption>
+        <thead><tr><th scope="col">Review area</th><th scope="col">What the handoff shows</th></tr></thead>
+        <tbody>{detail.cleanupChecks.map(item => <tr><th scope="row">{item.field}</th><td>{item.description}</td></tr>)}</tbody>
+      </table>
+      <p>Use our guides to <a href="/blog/contact-enrichment-guide">contact enrichment workflows</a>, <a href="/blog/email-verification-guide">email verification status</a> and <a href="/blog/what-is-b2b-data-enrichment-complete-guide-for-sales-teams">company and contact data enrichment</a> when deciding which fields need work.</p>
+      <p>Describe your record count, column names and missing fields to <a href="/free-consultation">discuss an enrichment scope</a>, or <a href="/pricing">review the pricing model</a>. If you need new companies discovered beyond your existing list, compare <a href="/b2b-prospect-research">B2B prospect research</a>.</p>
     </section>}
 
     <section class="service-section split-service" aria-labelledby="benefits-title">
