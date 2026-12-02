@@ -10,6 +10,7 @@ export interface ServiceDetail {
   briefTitle: string;
   briefText: string;
   deliverableTitles: string[];
+  recordFields?: { field: string; description: string }[];
   benefits: string[];
   exclusions: string[];
   clientInput: string;
@@ -45,6 +46,14 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       'Source Notes & Verification Metadata',
       'Structured CRM-Ready Handoff',
     ],
+    recordFields: [
+      { field: 'Company identity', description: 'Company name, official website and business location, with source references.' },
+      { field: 'Target-market fit', description: 'Industry, employee range and notes showing how the company meets your agreed filters.' },
+      { field: 'Relevant contacts', description: 'Contact name, current job title, function and professional profile URL where available.' },
+      { field: 'Business email checks', description: 'Business email, verification status and check date where available; risky, missing or unresolved details remain marked.' },
+      { field: 'Requested company signals', description: 'Hiring, funding, expansion or technology observations when included in the brief and supported by dated sources. These do not prove buying intent.' },
+      { field: 'Evidence and review notes', description: 'Source URLs, research dates, criteria-match notes and gaps your team should review before using the record.' },
+    ],
     benefits: [
       'Company and role research against agreed criteria, with source notes and verification metadata.',
       'Zero invented data: unavailable or unverified fields are transparently flagged.',
@@ -67,6 +76,9 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
     faqs: [
       { question: 'What should our prospect research brief include?', answer: 'Include target geography, company categories, employee size ranges, target job titles or functional roles, required fields (e.g. direct email, LinkedIn, phone), and explicit exclusions.' },
+      { question: 'Can we review a sample before a larger research project?', answer: 'Yes. We agree your criteria and required fields, prepare a representative sample, and review fit and field coverage with you before expanding the research scope.' },
+      { question: 'Do we need prospect research or contact enrichment?', answer: 'Prospect research finds new companies and relevant contacts against your criteria. Contact enrichment updates or completes records you already supply. If you need both, the discovery and cleanup stages are scoped separately.' },
+      { question: 'How is B2B prospect research priced?', answer: 'Pricing depends on the target market, number of companies and contacts, required fields, verification depth and delivery format. Scope and cost are agreed before work begins.' },
       { question: 'Does a criteria-matched prospect indicate active buying intent?', answer: 'No. Research confirms demographic and technographic fit against observable criteria. Buying intent, budget, and readiness must be confirmed during sales discovery.' },
       { question: 'Can you verify every business email address?', answer: 'Business emails are verified where available, with verification status and unresolved fields identified in the handoff. Verification does not prove permission to contact someone or guarantee delivery.' },
       { question: 'How is data delivered to our team?', answer: 'We deliver clean, deduplicated datasets formatted for direct import into HubSpot, Salesforce, Pipedrive, or as structured CSV / Google Sheets with full source notes.' },

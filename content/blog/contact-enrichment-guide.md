@@ -84,4 +84,6 @@ Done properly, yes — enrichment targets business contact data for legitimate s
 
 ## Complete Your Data Before You Send
 
+Choose the starting point that matches your records: [contact enrichment](/contact-enrichment) updates a dataset you supply, while [B2B prospect research and lead list building](/b2b-prospect-research) finds new companies and relevant contacts against your criteria. Both begin by agreeing required fields and reviewing the available evidence.
+
 Accurate data is the foundation of every successful outbound campaign. [Request a free sample](/request-sample) to see how we can enrich and verify your contact database.

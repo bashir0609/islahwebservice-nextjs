@@ -73,6 +73,8 @@ Anyone who guarantees those things is selling you something other than research.
 
 ## Building a Decision-Maker List
 
+When you need company selection as well as contact-role mapping, review our [B2B prospect research service](/b2b-prospect-research). It sets out the company fields, contact details, verification notes and sample review to agree before a larger research project.
+
 A decision-maker list is only as good as its verification date. Roles change weekly, companies restructure, and emails bounce. A good research provider delivers records with the verification date attached, so your team knows what was true when the data left the researcher's hands.
 
 That's the model at Islah Web Service: we identify and verify current decision makers at criteria-matched companies, enrich the contact data, and deliver CRM-ready records. We build the data; your team controls the outreach. See what the deliverable looks like with a [free prospect research sample](/request-sample), or read about [contact enrichment best practices](/blog/contact-enrichment-guide) for more on the data side.

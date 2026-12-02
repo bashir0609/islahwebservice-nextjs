@@ -79,6 +79,8 @@ We classify each address and only deliver clean data. The full methodology lives
 
 ## Step 6: Deliver a CRM-Ready Format
 
+Before commissioning a list, agree which company, contact and verification fields your team needs. Our [B2B prospect research and custom lead list service](/b2b-prospect-research) explains the typical field groups, source notes and sample review that form the handoff.
+
 The final list should import into your CRM with zero cleanup:
 
 - Company name, domain, and firmographics
