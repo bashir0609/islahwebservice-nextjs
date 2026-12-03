@@ -10,14 +10,31 @@ const deadline = setTimeout(() => { console.error('Browser check exceeded 80 sec
 try {
   // Use the full Chromium download, not the optional headless-shell artifact.
   browser = await chromium.launch({ executablePath: chromium.executablePath(), headless: true });
-  const context = await browser.newContext();
+  const context = await browser.newContext({ serviceWorkers: 'block' });
+    // UI-only challenge double: never contact Cloudflare or imply real CAPTCHA verification.
+    await context.addInitScript(() => {
+      window.turnstile = {
+        render: (_element, options) => { queueMicrotask(() => options.callback('isolated-browser-token')); return 'mock-widget'; },
+        remove: () => {},
+      };
+    });
   const page = await context.newPage();
   const errors = [];
   const performanceSamples = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.route('**/*', route => {
-    const url = new URL(route.request().url());
-    return url.hostname === '127.0.0.1' ? route.continue() : route.abort();
+  let mockSubmissions = 0;
+  await context.route('**/*', route => {
+    const request = route.request();
+    const url = new URL(request.url());
+    // Never forward a browser mutation to a backend that may have live credentials.
+    if (!['GET', 'HEAD'].includes(request.method())) {
+      if (url.origin === 'http://127.0.0.1:4329' && url.pathname === '/api/research' && request.method() === 'POST') {
+        mockSubmissions++;
+        return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, mode: 'mock', kind: 'research', stored: false, delivered: false }) });
+      }
+      return route.abort();
+    }
+    return url.origin === 'http://127.0.0.1:4329' ? route.continue() : route.abort();
   });
   const origin = 'http://127.0.0.1:4329';
   const routes = ['/', '/services', '/pricing', '/request-sample', '/cold-email-marketing', '/industries/saas', '/privacy-policy', '/one-time-setup', '/ongoing-management', '/contact'];
@@ -63,6 +80,7 @@ try {
     page.getByRole('button', { name: 'Request Prospect Sample' }).click(),
   ]);
   assert.equal(reply.status(), 200);
+    assert.equal(mockSubmissions, 1, 'Exactly one isolated UI submission; no backend delivery');
   await page.getByRole('status').filter({ hasText: 'Mock validation complete' }).waitFor();
   const missing = await page.goto(origin + '/definitely-missing-preview-route');
   assert.equal(missing.status(), 404);
@@ -84,7 +102,7 @@ try {
   await page.screenshot({ path: 'artifacts/home-mobile.png', fullPage: true });
   await page.locator('.reference-hero').screenshot({ path: 'artifacts/hero-mobile.png' });
   assert.deepEqual(accessibilityFailures, [], 'Accessibility violations across tested routes');
-  console.log('PASS: 50 route/viewport checks; menu, FAQ, local mock form, missing-route 404; zero browser exceptions; axe WCAG A/AA checks on four routes. External requests blocked.');
+  console.log('PASS: 50 route/viewport checks; menu, FAQ, intercepted UI mock form (not backend/CAPTCHA verification), missing-route 404; zero browser exceptions; axe WCAG A/AA checks on four routes. External requests blocked.');
 } finally {
   clearTimeout(deadline);
   await browser?.close();

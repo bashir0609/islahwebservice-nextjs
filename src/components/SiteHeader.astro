@@ -24,7 +24,7 @@ const current = (href: string) => {
 <header class="site-header">
   <div class="container header-inner">
     <a href="/" class="brand" aria-label="Islah Web Service home">
-      <img class="brand-logo" src="/Islah-logo.png" width="300" height="100" alt="Islah Web Service" />
+      <img class="brand-logo" src="/Islah-logo-90.png" srcset="/Islah-logo-90.png 90w, /Islah-logo-180.png 180w, /Islah-logo.png 300w" sizes="90px" width="300" height="100" alt="Islah Web Service" />
     </a>
     <nav class="desktop-nav" aria-label="Primary">
       {primaryNav.map(item => (
@@ -33,7 +33,7 @@ const current = (href: string) => {
     </nav>
     <a class="header-cta" href="/free-consultation">Discuss Your Project <span aria-hidden="true">↗</span></a>
     <details class="mobile-nav">
-      <summary aria-label="Toggle navigation">Menu <span aria-hidden="true">☰</span></summary>
+      <summary aria-label="Menu">Menu <span aria-hidden="true">☰</span></summary>
       <nav aria-label="Primary mobile">
         {primaryNav.map(item => (
           <a href={item.href} aria-current={current(item.href)}>{item.label}</a>

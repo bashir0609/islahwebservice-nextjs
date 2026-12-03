@@ -105,6 +105,7 @@ async function readInput(request: Request): Promise<unknown> {
 }
 
 export interface HandlerOptions {
+  verifyChallenge?: (token: unknown) => Promise<'valid' | 'invalid' | 'unavailable'>;
   environment?: string;
   vercelEnvironment?: string;
   mode?: string;
@@ -133,6 +134,8 @@ export function createEnquiryHandler(options: HandlerOptions = {}) {
   const digest = (value: string) => createHmac('sha256', secret).update(value).digest('hex');
   const entries = new Map<string, { fingerprint: string; expires: number }>();
   const pending = new Map<string, { fingerprint: string; delivery: Promise<{ ok: boolean; id?: string; error?: string }> }>();
+  const recent = new Map<string, number>();
+  const senderBudget = new Map<string, { count: number; expires: number }>();
   let windowStart = now();
   let requests = 0;
 
@@ -173,7 +176,7 @@ export function createEnquiryHandler(options: HandlerOptions = {}) {
       const raw = await readInput(request);
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new HttpError(422, 'invalid_fields');
 
-      const { kind: bodyKind, ...fields } = raw as Record<string, unknown>;
+      const { kind: bodyKind, turnstile_token, ...fields } = raw as Record<string, unknown>;
       const selectedKind = z.enum(kinds).safeParse(Object.hasOwn(raw, 'kind') ? bodyKind : routeKind);
       if (!selectedKind.success || (routeKind !== undefined && selectedKind.data !== routeKind)) {
         throw new HttpError(422, 'invalid_kind');
@@ -182,6 +185,18 @@ export function createEnquiryHandler(options: HandlerOptions = {}) {
       const parsed = enquirySchema.safeParse(fields);
       if (!parsed.success) throw new HttpError(422, 'invalid_fields');
 
+      if (options.verifyChallenge) {
+        const verdict = await options.verifyChallenge(turnstile_token);
+        if (verdict !== 'valid') throw new HttpError(verdict === 'unavailable' ? 503 : 403, 'challenge_failed');
+        for (const [id, expires] of recent) if (expires <= time) recent.delete(id);
+        for (const [id, budget] of senderBudget) if (budget.expires <= time) senderBudget.delete(id);
+        const sender = digest(parsed.data.email.toLowerCase());
+        const budget = senderBudget.get(sender);
+        if (budget && budget.count >= 5) throw new HttpError(429, 'rate_limited');
+        if (!budget && senderBudget.size >= MAX_ENTRIES) throw new HttpError(503, 'capacity_reached');
+        senderBudget.set(sender, { count: (budget?.count ?? 0) + 1, expires: budget?.expires ?? time + TTL });
+        if ((parsed.data.message.match(/https?:\/\//gi) ?? []).length >= 12) throw new HttpError(422, 'invalid_fields');
+      }
       if (persistent) {
         if (!parsed.data.source_page) throw new HttpError(422, 'invalid_fields');
         const outcome = await options.persistence!.persist({ kind, enquiry: parsed.data, idempotencyKey: key });
@@ -213,6 +228,12 @@ export function createEnquiryHandler(options: HandlerOptions = {}) {
         }
 
         if (!flight && entries.size + pending.size >= MAX_ENTRIES) throw new HttpError(503, 'capacity_reached');
+        const duplicate = digest(JSON.stringify([kind, parsed.data.email.toLowerCase(), parsed.data.message.replace(/\s+/g, ' ').trim()]));
+        if (options.verifyChallenge && !flight && recent.has(duplicate)) throw new HttpError(409, 'duplicate_enquiry');
+        if (options.verifyChallenge && !flight) {
+          if (recent.size >= MAX_ENTRIES) throw new HttpError(503, 'capacity_reached');
+          recent.set(duplicate, time + TTL);
+        }
         const data = { kind, enquiry: parsed.data, idempotencyKey: key };
         const deliver = async () => {
           const receipt = await options.emailSender!(data);
@@ -225,6 +246,7 @@ export function createEnquiryHandler(options: HandlerOptions = {}) {
               catch { console.info('[IWS CRM]', 'unavailable'); }
             }
           }
+          if (!receipt.ok) recent.delete(duplicate);
           return receipt;
         };
         const deliveryPromise = flight?.delivery ?? deliver();

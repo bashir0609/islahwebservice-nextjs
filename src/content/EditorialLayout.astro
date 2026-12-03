@@ -3,13 +3,13 @@ import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/global.css';
-interface Props { title: string; description: string; canonicalUrl?: string; socialImage?: string; publishedAt?: string; noindex?: boolean; }
-const {title, description, canonicalUrl, socialImage, publishedAt, noindex = false} = Astro.props;
+interface Props { title: string; description: string; canonicalUrl?: string; socialImage?: string; publishedAt?: string; author?: string; articleTitle?: string; collection?: string; noindex?: boolean; hasArticle?: boolean; }
+const {title, description, canonicalUrl, socialImage, publishedAt, author, articleTitle, collection, noindex = false, hasArticle = false} = Astro.props;
 const canonical = canonicalUrl ?? new URL(Astro.url.pathname, 'https://www.islahwebservice.com').href;
 const fullTitle = title.includes('Islah Web Service') ? title : `${title} | Islah Web Service`;
 const indexable = import.meta.env.PUBLIC_SITE_INDEXABLE === 'true';
 const robots = indexable && !noindex ? 'index,follow' : 'noindex,nofollow';
-const schema = {'@context': 'https://schema.org', '@type': 'Article', headline: title, description, url: canonical, ...(publishedAt ? {datePublished: publishedAt} : {})};
+const schema = {'@context': 'https://schema.org', '@type': collection === 'blog' ? 'BlogPosting' : ['Article', 'CaseStudy'], headline: articleTitle ?? title, description, url: canonical, mainEntityOfPage: canonical, publisher: { '@type': 'Organization', name: 'Islah Web Service', url: 'https://www.islahwebservice.com/', logo: { '@type': 'ImageObject', url: 'https://www.islahwebservice.com/Islah-logo.png' } }, ...(author ? { author: author === 'Bashir Ahmed' ? { '@type': 'Person', '@id': 'https://www.islahwebservice.com/authors/bashir-ahmed#person', name: author, url: 'https://www.islahwebservice.com/authors/bashir-ahmed' } : { '@type': author === 'Islah Web Service' ? 'Organization' : 'Person', name: author } } : {}), ...(socialImage ? { image: new URL(socialImage, 'https://www.islahwebservice.com').href } : {}), ...(publishedAt ? {datePublished: publishedAt} : {})};
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -24,7 +24,7 @@ const schema = {'@context': 'https://schema.org', '@type': 'Article', headline: 
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:type" content="article" />
+    <meta property="og:type" content={hasArticle ? 'article' : 'website'} />
     <meta property="og:site_name" content="Islah Web Service" />
     {socialImage && <meta property="og:image" content={new URL(socialImage, 'https://www.islahwebservice.com').href} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -35,7 +35,7 @@ const schema = {'@context': 'https://schema.org', '@type': 'Article', headline: 
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     {socialImage && <meta name="twitter:image" content={new URL(socialImage, 'https://www.islahwebservice.com').href} />}
-    <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />
+    {hasArticle && <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
   </head>
   <body class="page-canvas-layout">
     <a class="skip-link" href="#main">Skip to content</a>

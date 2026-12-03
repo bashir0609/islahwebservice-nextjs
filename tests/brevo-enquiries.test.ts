@@ -123,9 +123,14 @@ test('CRM failure cannot turn a delivered enquiry into a failed or duplicate not
 });
 test('preview deployments never sync Brevo even when flags and credential are present', async () => {
   const urls: string[] = [];
-  const handler = createRuntimeHandler({ ...env, NODE_ENV: 'production', VERCEL_ENV: 'preview', RESEND_API_KEY: 're_test' }, undefined, { fetch: async url => { urls.push(String(url)); return json({ id: 'test-message' }); } });
-  assert.equal((await handler(request(randomUUID()), 'contact')).status, 200);
-  assert.deepEqual(urls, ['https://api.resend.com/emails']);
+  const handler = createRuntimeHandler({ ...env, NODE_ENV: 'production', VERCEL_ENV: 'preview', RESEND_API_KEY: 're_test', TURNSTILE_SECRET_KEY: 'test-secret' }, undefined, { fetch: async url => {
+    urls.push(String(url));
+    if (String(url) === 'https://challenges.cloudflare.com/turnstile/v0/siteverify') return json({ success: true, hostname: 'www.islahwebservice.com', action: 'enquiry' });
+    assert.equal(String(url), 'https://api.resend.com/emails');
+    return json({ id: 'test-message' });
+  } });
+  assert.equal((await handler(request(randomUUID(), { turnstile_token: 'test-token' }), 'contact')).status, 200);
+  assert.deepEqual(urls, ['https://challenges.cloudflare.com/turnstile/v0/siteverify', 'https://api.resend.com/emails']);
 });
 test('Resend notification keeps identical body and provider idempotency key across retries', async () => {
   const requests: RequestInit[] = [];

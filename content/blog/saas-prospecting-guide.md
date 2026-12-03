@@ -4,14 +4,14 @@ slug: saas-prospecting-guide
 excerpt: A practical guide to researching SaaS companies for outbound sales — the company criteria, growth and technology signals, and decision-maker roles that build a criteria-matched prospect list.
 tags: Industry Guides, B2B Lead Generation, Prospect Research
 author: Islah Web Service
-readTime: 10
+readTime: 5
 published: true
 date: 2026-08-03T09:00:00.000Z
 ---
 
 ## SaaS Prospecting: How to Research Companies That Match Your ICP
 
-Selling software to software companies sounds easy — until you try to find the right ones at the right time. The SaaS market is crowded, and most prospecting lists fail because they filter on nothing more than "SaaS company" and "VP-level title."
+Selling software to software companies sounds easy — until you try to find the right ones at the right time. The SaaS market is crowded, and a prospecting list can be too broad when it filters only on "SaaS company" and "VP-level title."
 
 This guide covers the research side of SaaS prospecting: how to define your ideal customer profile in researchable terms, which public signals separate a good target from a generic one, and how to identify the decision makers your sales team actually wants to reach.
 
@@ -26,22 +26,22 @@ Before any list is built, your ICP needs to be expressed as criteria a researche
 - **Employee growth** — net headcount change over 6–12 months as a growth signal
 - **Hiring activity** — open roles, especially in sales, marketing, and product
 - **Technologies used** — CRM, marketing automation, data stack, and infrastructure choices
-- **ARR or revenue where researchable** — public filings, funding rounds, and press disclosures
+- **ARR or revenue where researchable** — explicit revenue disclosures or public filings; funding amounts are not ARR
 - **Expansion signals** — new offices, new markets, recent leadership hires
 
 The point of criteria is match, not judgment. A company that matches your filters is a *criteria-matched account* — not a company you have proven needs your product.
 
 ## Growth Signals That Make a Company Researchable
 
-For SaaS sellers, timing usually matters more than fit. These signals are public and checkable:
+Keep account fit separate from dated company context. These indicators may be publicly researchable:
 
-- **Recent funding** — a fresh round often funds new sales capacity. Funding date and stage are researchable via funding databases and press releases.
-- **Sales hiring** — open sales rep, SDR, and sales leadership roles are a direct signal that a company is building outbound capacity.
-- **Employee growth** — steady headcount growth over several quarters suggests expansion budgets.
-- **New leadership** — a new VP of Sales, CRO, or Head of Growth often inherits a pipeline problem and is reachable before they've rebuilt their vendor list.
-- **Marketing hiring** — growth-stage companies hiring marketing roles are often investing in demand generation.
+- **Recent funding** — record the disclosed date and stage from funding databases or announcements without inferring sales investment.
+- **Sales hiring** — open sales roles document hiring activity, not necessarily new outbound capacity; postings may be replacements.
+- **Employee growth** — record the source, period, and estimation limits; headcount change does not establish available budget.
+- **New leadership** — a leadership announcement identifies a role change, not a pipeline problem or vendor-review timetable.
+- **Marketing hiring** — record the advertised responsibilities rather than assuming demand-generation investment.
 
-These are research signals. They say "this company is expanding in ways worth investigating," not "this company is ready to buy."
+These are research signals. They describe observed events, not necessarily expansion or readiness to buy.
 
 ## The Decision Makers SaaS Teams Want to Reach
 
@@ -68,11 +68,20 @@ A focused SaaS prospecting project moves through six steps:
 
 If you already have a list, the same enrichment and verification steps can be applied to your existing database — you don't need to start from scratch.
 
+## SaaS Classification Checklist
+
+- Confirm the product and customer type from first-party pages; distinguish software vendors from agencies and resellers.
+- Separate headquarters, operating markets, and the target contact's location.
+- Keep funding, disclosed revenue, and estimated headcount in separate fields with sources and dates.
+- Mark unknown technology use and purchasing authority rather than filling them with assumptions.
+
+The [UK analytics example](/portfolio/saas-lead-generation-uk-analytics-platform) and [Australia/New Zealand research example](/portfolio/verified-contact-list-australian-saas) illustrate distinct briefs, not universal SaaS buying patterns.
+
 ## Building a Criteria-Matched SaaS List
 
 The deliverable that matters is a spreadsheet your sales team can act on: company name, website, category, size, funding stage and date, key signals, decision-maker name, current title, business email, LinkedIn URL, and the date each record was verified.
 
-That's what we do at Islah Web Service — research, enrichment, and verification only. We build the data; your team controls the outreach. If you want to see what a sample looks like before committing to a full list, [request a free prospect research sample](/request-sample) and we'll build a small sample from your target criteria.
+For a standalone research engagement, Islah Web Service scopes company research, enrichment, and verification. We build the data; your team controls the outreach. Any outbound setup or managed email work is a separate agreed scope. If you want to see what a sample looks like before committing to a full list, [request a free prospect research sample](/request-sample) and we'll build a small sample from your target criteria.
 
 ## Related Reading
 

@@ -1,3 +1,4 @@
+import { createTurnstileVerifier } from './turnstile';
 import { createEnquiryHandler, type EnquiryKind, type EnquiryInput } from './enquiries';
 import { createSupabasePersistence, type SafePersistenceEvent } from './persistence';
 import { sendEnquiryNotification } from './resend-service';
@@ -25,7 +26,10 @@ export function createRuntimeHandler(
         })
     : undefined;
 
+  // Delivery capability must never bypass CAPTCHA because deployment metadata is absent or nonproduction.
+  const verifyChallenge = hasResend || env.VERCEL_ENV === 'production' ? createTurnstileVerifier(env.TURNSTILE_SECRET_KEY, dependencies.fetch) : undefined;
   const closed = () => createEnquiryHandler({
+    verifyChallenge,
     environment: env.NODE_ENV,
     vercelEnvironment: env.VERCEL_ENV,
     mode: env.REBUILD_INTEGRATION_MODE,
@@ -49,7 +53,7 @@ export function createRuntimeHandler(
         idempotencyHours: Number(env.REBUILD_RETENTION_IDEMPOTENCY_HOURS ?? 24),
       },
     }, dependencies);
-    return createEnquiryHandler({ mode: 'persistence', persistence, canonicalOrigin: origin.origin, emailSender });
+    return createEnquiryHandler({ mode: 'persistence', persistence, canonicalOrigin: origin.origin, emailSender, verifyChallenge });
   } catch {
     // Configuration errors may contain secrets in validation input; never serialize them.
     return closed();

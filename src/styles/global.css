@@ -511,3 +511,13 @@ body.page-canvas-layout .site-footer { width: min(1310px, calc(100% - 56px)); ma
   .reference-final-cta .actions { justify-content: center; }
   .orbit-visual { width: 180px; }
 }
+
+/* Defer below-fold homepage rendering on narrow screens. */
+@media (max-width: 680px) {
+  .reference-home > .reference-demo, .reference-home > .reference-section:not(.intro-section), .reference-home > .reference-stat-panel, .reference-home > .reference-final-cta { content-visibility: auto; contain-intrinsic-size: auto 500px; }
+  .reference-hero:after { filter: none; }
+}
+
+@media (max-width: 680px) {
+  .credibility-grid .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+}

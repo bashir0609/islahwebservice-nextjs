@@ -1,3 +1,4 @@
+import Turnstile from './Turnstile';
 import { useRef, useState, type FormEvent } from 'react';
 import FormFeedback from './FormFeedback';
 import { trackEnquirySubmission } from '../analytics/browser';
@@ -36,6 +37,8 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
   const [selectedKind, setSelectedKind] = useState<EnquiryKind>(kind);
   const request = useRef<{ payload: string; key: string } | null>(null);
   const busy = useRef(false);
+  const [token, setToken] = useState('');
+  const [generation, setGeneration] = useState(0);
 
   const effectiveSource = resolveSourcePage(sourcePage, selectedKind);
 
@@ -44,7 +47,9 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
     if (busy.current) return;
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
+    if (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY && !token) { setState('error'); setMessage('Please complete the security check before submitting.'); return; }
     const body = new FormData(form);
+    body.delete('cf-turnstile-response');
     const payload = new URLSearchParams(Array.from(body.entries(), ([k, value]) => [k, String(value)])).toString();
     const identity = `${selectedKind}:${payload}`;
     busy.current = true;
@@ -58,7 +63,7 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
       }
       const response = await fetch(`/api/${selectedKind}`, {
         method: 'POST',
-        body: payload,
+        body: payload + '&turnstile_token=' + encodeURIComponent(token),
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
           'Idempotency-Key': request.current.key,
@@ -93,6 +98,7 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
     } finally {
       window.clearTimeout(timer);
       busy.current = false;
+      setToken(''); setGeneration(value => value + 1);
     }
   }
 
@@ -181,6 +187,7 @@ export default function EnquiryForm({ kind = 'contact', sourcePage }: EnquiryFor
         </span>
       </label>
 
+      <Turnstile onToken={setToken} generation={generation} />
       <button className="button primary" type="submit" disabled={state === 'pending'}>
         {getButtonText()}
         <span aria-hidden="true">↗</span>

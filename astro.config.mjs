@@ -5,7 +5,7 @@ import vercel from '@astrojs/vercel';
 
 export default defineConfig({
   integrations: [react()],
-  vite: { plugins: [tailwindcss()], css: { postcss: { plugins: [] } } },
+  vite: { define: { 'import.meta.env.PUBLIC_TURNSTILE_SITE_KEY': JSON.stringify(process.env.PUBLIC_TURNSTILE_SITE_KEY || process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '') }, plugins: [tailwindcss()], css: { postcss: { plugins: [] } } },
   adapter: vercel(),
   output: 'static',
   site: 'https://www.islahwebservice.com',
