@@ -91,7 +91,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
 
   'contact-enrichment': {
     audience: 'For revenue teams with existing customer, inbound, or legacy CRM records that suffer from missing fields, outdated titles, inconsistent formatting, or duplicate entries.',
-    availability: 'Choose Standalone Research & Enrichment when you already hold the records. Pricing depends on dataset size, fields to research, matching rules, and cleanup requirements; net-new discovery is scoped separately.',
+    availability: 'Order contact enrichment or list cleaning as separate standalone projects when you already hold the records. Neither requires an outreach package. Pricing depends on dataset size, fields to research, matching rules, and cleanup requirements; net-new discovery is scoped separately.',
     engagementLink: { href: '/pricing', label: 'Compare scoped data-service pricing' },
     industryLink: { href: '/industries/recruitment', label: 'Recruitment & Staffing employer-data criteria' },
     caseStudyLink: { href: '/portfolio/professional-services-contact-enrichment', label: 'Professional Services Contact Enrichment Case Study' },

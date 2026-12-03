@@ -84,3 +84,13 @@ Start with permissioned client/partner references and useful original research a
 Passed read-only Node/tsx assertions: 26 unique route inventory, service/industry metadata and detail coverage, service deliverable/title array alignment, related-service target existence, corrected metadata/copy assertions and Astro compiler parsing of `[slug].astro`. CSS compared unchanged against HEAD after normalizing Windows CRLF vs Git LF. Initial raw CSS comparison failed solely on that line-ending difference; normalized comparison passed without editing CSS. Scoped `git diff --check` passed. Branch reported `master`.
 
 No build or prebuild/content snapshot was run, avoiding interference with the other agent. No full typecheck, test suite, rendered route crawl, browser/accessibility test, live HTTP/canonical/robots check, enquiry delivery, Search Console, backlink verification or deployment was performed. Existing `dist` output was not treated as evidence for changed source. Coordinated owner QA should build once after concurrent edits finish, then verify the 26 routes, editorial links, metadata, consent and form behavior in the intended environment.
+
+
+## CSP evaluation (local review)
+
+Do not enforce a new CSP until actual consent, GTM, GA4, Turnstile, Astro hydration and form requests are inventoried. Start with report-only in an approved preview; use default-src self, object-src none, base-uri self and frame-ancestors none as candidate directives, then derive script, style, connect and frame sources from observed requests. Inline scripts/styles need a nonce/hash strategy or explicitly reviewed exceptions. No reporting endpoint or production header has been enabled.
+
+
+## Performance candidate decision
+
+Three runs per device and version: baseline mobile score 72, TBT 2018.5 ms; candidate score 72, TBT 1629 ms. Desktop baseline score 80, TBT 437 ms; candidate score 77, TBT 547 ms. High run variability prevents attribution. Candidate CSS removed. Target 200 ms remains unmet. No production deployment.

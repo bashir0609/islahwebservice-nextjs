@@ -73,3 +73,6 @@ The [cloud consultancy example](/portfolio/cloud-migration-tech-stack-research) 
 The research flow is the same as any prospect project: define criteria (including technology), research matching companies, identify decision makers, enrich and verify contacts, and deliver CRM-ready records. The technology filter just makes the company list sharper.
 
 At Islah Web Service we build lists exactly this way — company research, decision-maker discovery, enrichment, and verification built around your criteria, including technology filters. We build the data; your team controls the outreach. Want to see a sample from your target stack? [Request a free prospect research sample](/request-sample) or start with the full [B2B prospect research services](/b2b-prospect-research) overview.
+
+
+For a plant-level application of technology and role criteria, see the [manufacturing software research case study](/portfolio/b2b-lead-generation-manufacturing-software).

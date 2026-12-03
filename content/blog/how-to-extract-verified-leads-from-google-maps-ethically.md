@@ -53,3 +53,6 @@ For contact research, identify an appropriate business function from permitted s
 Agree company identifiers, location fields, source references and check dates. Mark missing contacts and unresolved entities rather than inventing them. Before outreach, review recipient eligibility and suppression separately from research acceptance.
 
 [Custom prospect research](/b2b-prospect-research) can be scoped around a local business market using appropriate sources. [Request a sample](/request-sample) with business categories, geography and exclusions; confirm source feasibility before agreeing the larger dataset. No method described here guarantees legal eligibility, complete market coverage or campaign performance.
+
+
+For a related account-unit example, see the [property management research case study](/portfolio/property-management-prospect-list).

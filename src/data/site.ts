@@ -2,7 +2,7 @@ export const site = {
   name: 'Islah Web Service',
   canonical: 'https://www.islahwebservice.com',
   headline: 'B2B Lead Generation & Cold Email Outreach Services',
-  subheading: 'Get a custom list of your target accounts and decision-makers, have your cold email system set up once, or let Islah manage your outreach each month.',
+  subheading: 'Order manually researched B2B lead lists, decision-maker research, CRM enrichment or existing list cleaning independently. Outbound setup and campaign management are also available.',
 };
 
 export const primaryNav = [
@@ -49,8 +49,8 @@ export const services: ServiceItem[] = [
     title: 'B2B Prospect Research',
     category: 'Data Foundation & Standalone Service',
     pending: false,
-    metaTitle: 'B2B Prospect Research & Lead Lists | Islah Web Service',
-    metaDescription: 'Custom B2B prospect research and lead lists with decision-maker roles, business email checks and source notes. Review a sample before full research.',
+    metaTitle: 'Manual B2B Lead List Building & Prospect Research | Islah',
+    metaDescription: 'Order custom, manually researched B2B lead lists with decision-maker research, business email checks and source notes. Review a sample before scaling.',
     summary: 'Find companies and verified decision-makers against a brief tailored to your sales process.',
     headline: 'B2B Prospect Research & Custom Lead List Building',
     intro: 'Get a custom list of target companies and relevant decision-maker contacts researched against your sales brief. Agree the market, roles and required fields, review a sample, then receive a structured file with source notes and business email verification status where available.',

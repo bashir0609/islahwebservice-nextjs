@@ -54,3 +54,18 @@ Retain account identifiers, contact associations, source URLs and verification d
 - Any scope change is approved before the next batch.
 
 For a new dataset, [request a prospect research sample](/request-sample). If you already have the accounts and need missing fields completed, choose [database enrichment](/contact-enrichment). Timing and volume depend on the brief and evidence availability, not a fixed universal delivery window.
+
+
+## Copyable prospect research brief
+
+Use this blank template before requesting a quote. No personal data is needed at the scoping stage.
+
+- Account unit: legal entity, brand or branch.
+- Required geography, industries and size bands:
+- Required roles and acceptable alternate titles:
+- Exclusions and suppression rules:
+- Required fields and acceptable evidence sources:
+- Verification statuses and exception policy:
+- Sample size, acceptance criteria and delivery format:
+
+For a worked prioritization framework, see the [lead scoring guide](/blog/b2b-lead-scoring-guide) and [sales prospecting playbook](/blog/sales-prospecting-playbook). Compare [standalone project pricing](/pricing) before commissioning research.

@@ -88,3 +88,6 @@ For a standalone research engagement, Islah Web Service scopes company research,
 - [MSP Lead Generation: Researching Businesses Around IT Signals](/blog/msp-lead-generation-guide)
 - [How to Research Recently Funded Companies](/blog/how-to-research-recently-funded-companies)
 - [SaaS Lead Generation Services](/industries/saas)
+
+
+For the next stage, use the [sales prospecting playbook](/blog/sales-prospecting-playbook) to assign reviewed accounts and record outcomes.

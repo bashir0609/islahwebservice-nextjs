@@ -59,3 +59,10 @@ The [professional-services CRM example](/portfolio/professional-services-contact
 Choose [existing database enrichment](/contact-enrichment) when you supply the records and need them checked or completed. Discovering new accounts outside that file is a separate [prospect research](/b2b-prospect-research) scope.
 
 Start a [scoping conversation](/free-consultation) with approximate record count, column names, missing fields and overwrite rules. Arrange a secure transfer method before sharing records. Data-protection and marketing requirements depend on jurisdiction, source, recipient and intended use; enrichment is not a blanket compliance certification.
+
+
+## Copyable cleanup change log
+
+Use one row per proposed field change: record ID, field name, original value, proposed value, source URL, observation date, match status, review decision. Keep suppression flags separate and unchanged unless the authorized owner approves a correction. This is a blank workflow template, not a measured client result.
+
+For CRM-specific import requirements, consult [HubSpot import documentation](https://knowledge.hubspot.com/import-and-export/set-up-your-import-file). Compare [standalone cleanup and enrichment pricing](/pricing).

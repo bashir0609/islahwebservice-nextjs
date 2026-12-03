@@ -58,3 +58,8 @@ A source-backed note might say a company advertised a role on a stated date. It 
 Passing this checklist does not guarantee inbox placement or replies. Sending configuration, message relevance and recipient reactions remain separate considerations.
 
 If your existing file fails these checks, [scope enrichment and cleanup](/contact-enrichment). If you need new accounts, [request a research sample](/request-sample). Agree the sample size and fields rather than assuming a fixed free-list volume.
+
+
+## Request a standalone list audit
+
+You can commission cleanup without buying new leads or campaign management. Specify the number of existing records, required fields, duplicate rules, verification scope and desired output. Agree a sample and exception log before processing the full file. Compare [standalone service options](/pricing) and [contact enrichment](/contact-enrichment).
